@@ -48,7 +48,7 @@ export default function KaraokeVideoCard({
                 <div className="relative">
                     <Image className="w-full rounded-2xl" 
                         src={video_details.thumbnail_url} alt="video thumbnail" 
-                        width={640} height={480} 
+                        width={640} height={480} unoptimized
                     />
 
                     <div className="px-0.5 absolute bottom-3 right-3 bg-(--lucent-blk-clr)">
