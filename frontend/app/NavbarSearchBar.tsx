@@ -1,13 +1,16 @@
 "use client";
 
+// Next.js useHooks
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react"
-import Link from "next/link";
 
+// Types
 import { SearchMode } from "@/src/types/states";
 
+// Helper functions
 import { capsWord } from "@/src/utils/helpers";
 
+// Components
 import SearchIcon from "@/src/svgs/SearchIcon";
 
 type NavbarSearchBarProps = {
@@ -22,6 +25,10 @@ export default function NavbarSearchBar({ className }: NavbarSearchBarProps) {
     const path = usePathname()
 
     useEffect(() => setSearchMode("local"), [path])
+
+    function navToSeachPage() {
+        router.push(`/search/${searchMode}?query=${search}`)
+    }
     
     return (
         <div className={`${className ?? ""} min-w-10 max-w-80 sm:max-w-130 flex-1 max gap-1 sm:gap-3 flex border rounded-2xl`}>
@@ -30,7 +37,7 @@ export default function NavbarSearchBar({ className }: NavbarSearchBarProps) {
                 placeholder="Search"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                onKeyUp={e => e.key === "Enter" && router.push(`/search/${searchMode}?query=${search}`)}
+                onKeyUp={e => e.key === "Enter" && navToSeachPage()}
                 className="pl-5 min-w-5 flex-1 rounded-l-2xl"
             />
 
@@ -41,11 +48,13 @@ export default function NavbarSearchBar({ className }: NavbarSearchBarProps) {
                 {capsWord(searchMode)}
             </button>
 
-            <Link href={`/search/${searchMode}?query=${search}`}
+            <button
+                type="button"
+                onClick={navToSeachPage}
                 className="w-[10%] max-w-20 min-w-7 flex justify-center items-center rounded-r-2xl text-foreground hover:bg-(--light-gray-clr) bg-(--gray-clr)"
             >
                 <SearchIcon className="w-7 h-7" />
-            </Link>
+            </button>
         </div>
     )
 }
