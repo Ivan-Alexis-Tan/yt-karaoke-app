@@ -15,6 +15,7 @@ export type KaraokeVideoCardType = {
     video_details: VideoListResponse[number]
     currentUser: CurrentUserResponse | null
     showBanRequestSentFn?: () => void
+    prefetch?: boolean
     arrange?: "row" | "col"
     moreOptionBtn?: boolean
     className?: string
@@ -24,6 +25,7 @@ export default function KaraokeVideoCard({
     video_details,
     currentUser,
     showBanRequestSentFn = () => {},
+    prefetch = false,
     arrange = "row",
     moreOptionBtn = true,
     className,
@@ -44,7 +46,7 @@ export default function KaraokeVideoCard({
                     ${arrange === "row" ? "grid-cols-2" : "grid-cols-1"}
                 `}
                 href={`/play/${video_details.video_id}`}
-                prefetch={false}
+                prefetch={prefetch}
             >
                 <div className="relative">
                     <Image className="w-full rounded-2xl" 
