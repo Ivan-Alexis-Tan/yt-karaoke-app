@@ -44,6 +44,7 @@ export default function KaraokeVideoCard({
                     ${arrange === "row" ? "grid-cols-2" : "grid-cols-1"}
                 `}
                 href={`/play/${video_details.video_id}`}
+                prefetch={false}
             >
                 <div className="relative">
                     <Image className="w-full rounded-2xl" 
