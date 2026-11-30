@@ -47,6 +47,7 @@ export default function SongQueue({ closeFn, currentPath, currentUser, className
                     {!currentUser
                         && <Link href={"/login"}
                             className="p-1 rounded-full hover:text-background hover:bg-green-400"
+                            prefetch={false}
                         >
                             Sign in
                         </Link>
@@ -56,6 +57,7 @@ export default function SongQueue({ closeFn, currentPath, currentUser, className
                         && <div className="gap-4 flex [&_button.logout-btn]:p-1 [&_button.logout-btn]:rounded-full [&_button.logout-btn]:hover:bg-(--red-clr)">
                             <Link href={"/profile"}
                                 title={currentUser.name}
+                                prefetch={false}
                             >
                                 <Image 
                                     src={currentUser.picture}

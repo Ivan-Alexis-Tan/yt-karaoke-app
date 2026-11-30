@@ -38,6 +38,7 @@ export default function Navbar({ className, currentUser }: { className?: string,
                 <Link href={"/"}
                     className="text-(--red-clr) min-w-11 min-h-11 hover:text-foreground"
                     title="Youtube Karaoke App"
+                    prefetch={false}
                 >
                     <h2 className="flex flex-col md:flex-row gap-1 justify-center items-center text-2xl font-bold">
                         <div className="-mb-4 md:mb-0 w-10.5 h-10.5 relative">
