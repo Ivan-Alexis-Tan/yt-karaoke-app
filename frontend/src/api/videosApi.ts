@@ -12,10 +12,10 @@ export async function getRandomVideos(videos_per_page: number = 15, limit: numbe
 
 }
 
-export async function cacheToHistory(videoId: string) {
-    await fetch(`${BASE_URL}/videos/${videoId}/history`,
+export async function cacheToHistory(videoId: string, authId: CurrentUserResponse["auth_id"]| null) {
+    await fetch(`${BASE_URL}/videos/${videoId}/history?auth_id=${authId ?? null}`,
         {
-            headers: {"Content-Type": "application/json"},
+            headers: { "Content-Type": "application/json" },
             method: "POST",
         }
     )
@@ -23,6 +23,12 @@ export async function cacheToHistory(videoId: string) {
 
 export async function getVideo(videoId: string) {
     const fetched = await fetch(`${BASE_URL}/videos/${videoId}`)
+
+    if (!fetched.ok) {
+        const body = await fetched.text()
+        throw new Error(`banVideo failed: ${fetched.status} ${body.slice(0, 300)}`)
+    }
+
     return await fetched.json()
 }
 
