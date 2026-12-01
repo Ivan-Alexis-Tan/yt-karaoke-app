@@ -21,6 +21,7 @@ import RequestBanIcon from "@/src/svgs/RequestBanIcon";
 import RightSidePane from "./RightSidePane";
 import NotifPopup, { useNotify } from "@/src/components/NotifPopup";
 import BanNotifPopup from "./BanNotifPopup";
+import { cacheToHistory } from "@/src/api/videosApi";
 
 export type MainPlayerProps = {
     videoId: string
@@ -40,12 +41,28 @@ export default function MainPlayer({ videoId, videoList, currentUser, className 
         requestSuccess: false,
     })
 
+    const user = (
+        currentUser instanceof Promise
+            ? use(currentUser)
+            : currentUser
+    )
+
     const currentVideo = useCurrentVideo(addCurrentSongSelector)
     const songQueue = useSongQueue(songQueueSelector)
     const deleteSongQueue = useSongQueue(deleteSongQueueSelector)
 
     useEffect(() => {
-        currentVideo(videoId)
+        async function processVideo() {
+            try {
+                await currentVideo(videoId)
+                await cacheToHistory(videoId, user?.auth_id as CurrentUserResponse["auth_id"])
+            }
+            catch(err) {
+                console.error(`>> ERROR: ${err}`)
+            }
+        }
+
+        processVideo()
     }, [])
 
     const RightPaneControls = ({ className }: { className?: string }) => {
