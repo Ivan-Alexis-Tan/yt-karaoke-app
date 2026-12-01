@@ -14,7 +14,6 @@ import { SearchMode } from "@/src/types/states";
 // Components
 import SaveSearchResult from "./SaveSearchResult";
 import LoadingSearchPage from "./LoadingSearchPage";
-import KaraokeVideoCard from "@/src/components/KaraokeVideoCard";
 import PaginatedVideoCards from "@/src/components/PaginatedVideoCards";
 
 type SearchPageProps = {
@@ -50,7 +49,7 @@ const SearchResults = async ({ searchMode, query, session }: {
     }
 
     const searchResults = await generateSearch()
-    const currentUser = await getCurrentUser(session)
+    const currentUser = session ? await getCurrentUser(session) : session
     
     return (
         <div className={`mx-5 mb-5 flex flex-col justify-center`}>
