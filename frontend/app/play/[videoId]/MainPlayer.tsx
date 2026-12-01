@@ -22,6 +22,7 @@ import RightSidePane from "./RightSidePane";
 import NotifPopup, { useNotify } from "@/src/components/NotifPopup";
 import BanNotifPopup from "./BanNotifPopup";
 import { cacheToHistory } from "@/src/api/videosApi";
+import BanVideoBtn from "./BanVideoBtn";
 
 export type MainPlayerProps = {
     videoId: string
@@ -135,36 +136,5 @@ export default function MainPlayer({ videoId, videoList, currentUser, className 
                 && <NotifPopup notifId="requestSuccess" message="Ban Request Sent" notifPopupTools={notifPopupTools} />
             }
         </div>
-    )
-}
-
-const BanVideoBtn = ({ currentUser, openPopupFn }: {
-    currentUser: MainPlayerProps["currentUser"]
-    openPopupFn: (windowId: string) => any
-}) => {
-    const user = currentUser ? use(currentUser) : currentUser
-    return (
-        <Suspense fallback={
-            <button disabled
-                className={`px-1 text-(--gray-clr) hover:cursor-default!`}
-            >
-                <BanIcon className="w-7 h-7" />
-                Ban
-            </button>
-        }>
-            {user
-                && <button
-                    className={`px-1 border border-background rounded hover:text-(--red-clr) whitespace-nowrap`}
-                    title={user?.role === "admin" ? "Ban channel" : "Send ban request"}
-                    onClick={() => openPopupFn("banPopup")}
-                >
-                    {user?.role === "admin"
-                        ? <BanIcon className="w-7 h-7" />
-                        : <RequestBanIcon className="w-7 h-7" />
-                    }
-                    Ban
-                </button>
-            }
-        </Suspense>
     )
 }
