@@ -6,7 +6,7 @@ type UseCurrentVideosStates = {
     searchKey: string
     searchVideoList: VideoListResponse
     tempBannedChannels: VideoListResponse[number]["channel_title"][]
-    updateCurrentSong: (videoId: VideoType["video_id"]) => void
+    updateCurrentSong: (videoId: VideoType["video_id"]) => Promise<void>
     updateVideoList: (videoList: VideoListResponse) => void
     updateSearchKey: (key: string) => void
     updateTempBannedChannels: (video: VideoListResponse[number]["channel_title"]) => void
