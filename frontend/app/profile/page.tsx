@@ -17,6 +17,7 @@ export default async function ProfilePage() {
             <h2 className="mb-5 text-2xl font-bold text-center">No user logged in</h2>
             <Link href={"/login"}
                 className="p-2 hover:bg-(--gray-clr) rounded-full"
+                prefetch={false}
             >
                 Go to Sign In Page
             </Link>
