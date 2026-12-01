@@ -5,7 +5,6 @@ import { useEffect } from "react";
 
 // helper functions, etc.
 import { cacheToHistory } from "@/src/api/videosApi";
-import { RECORD_TO_HISTORY } from "@/src/core/core";
 
 type KaraokePlayerProps = {
     videoId: string
