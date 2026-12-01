@@ -8,5 +8,3 @@ export const BASE_URL = (
         ? process.env.LOCAL_BACKEND_URL
         : process.env.PRODUCTION_BACKEND_URL
 )
-
-export const RECORD_TO_HISTORY = process.env.RECORD_TO_HISTORY as RecordToHistoryType

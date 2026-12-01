@@ -16,12 +16,9 @@ export default function KaraokePlayer({ videoId, className }: KaraokePlayerProps
     console.log("KaraokePlayer component has mounted.")
 
     useEffect(() => {
-        console.log("RECORD_TO_HISTORY =", RECORD_TO_HISTORY)
-        if (RECORD_TO_HISTORY === "TRUE") {
-            console.log("Recording to history...")
-            cacheToHistory(videoId)
-            console.log(`video ${videoId} successfully recorded to the history.`)
-        };
+        console.log("Recording to history...")
+        cacheToHistory(videoId)
+        console.log(`video ${videoId} successfully recorded to the history.`)
     }, [videoId])
 
     return (
