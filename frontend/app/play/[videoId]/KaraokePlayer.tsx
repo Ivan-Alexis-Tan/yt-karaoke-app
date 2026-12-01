@@ -1,8 +1,5 @@
 "use client";
 
-// Next.js
-import { useEffect } from "react";
-
 // helper functions, etc.
 import { cacheToHistory } from "@/src/api/videosApi";
 
@@ -12,14 +9,6 @@ type KaraokePlayerProps = {
 }
 
 export default function KaraokePlayer({ videoId, className }: KaraokePlayerProps) {
-    console.log("KaraokePlayer component has mounted.")
-
-    useEffect(() => {
-        console.log("Recording to history...")
-        cacheToHistory(videoId)
-        console.log(`video ${videoId} successfully recorded to the history.`)
-    }, [videoId])
-
     return (
         <div className={`${className ?? ""}`}>
             <iframe src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
