@@ -8,6 +8,7 @@ from typing import List
 
 from app.models import models
 from app.db import db_dependency
+from app.core.config import RECORD_TO_HISTORY
 from app.schema import requests as request_schema
 from app.schema import responses as response_schema
 from app.utils import yt_fetchers, parsers
@@ -108,7 +109,7 @@ async def to_next_video(init_id: str, next_id: str, db: db_dependency) -> None:
     
 
 
-@videos_router.post("/{video_id}/history", status_code=status.HTTP_204_NO_CONTENT)
+@videos_router.post("/{video_id}/history", status_code=status.HTTP_201_CREATED)
 async def cache_to_history(video_id: str, db: db_dependency) -> None:
     now = datetime.utcnow()
 
@@ -126,6 +127,12 @@ async def cache_to_history(video_id: str, db: db_dependency) -> None:
         raise HTTPException(
             status_code=status.HTTP_304_NOT_MODIFIED,
             detail="Wait for 5 minutes to count in history"
+        )
+
+    if RECORD_TO_HISTORY == "FALSE":
+        raise HTTPException(
+            status_code=status.HTTP_202_ACCEPTED,
+            detail="Successfully processed the request to record in history"
         )
 
     await cache.cache_history(video_id=video_id, db=db)
