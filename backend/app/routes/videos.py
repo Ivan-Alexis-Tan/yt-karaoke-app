@@ -110,24 +110,24 @@ async def to_next_video(init_id: str, next_id: str, db: db_dependency) -> None:
 
 
 @videos_router.post("/{video_id}/history", status_code=status.HTTP_201_CREATED)
-async def record_to_history(video_id: str, auth_id: str, db: db_dependency) -> None:
-    """Records the video played in history in the database."""
+async def save_video_to_history(video_id: str, auth_id: str, db: db_dependency) -> None:
+    """Records the video played in history in the database.
+    - Checks if a user logged in.
+    - Checks if video recently recorded in the history.
+    - If already in history and not 5 minutes have passed yet, don't record.
+    - Checks if the app allows recording to history.
+    - If all checks are good, record the video in history."""
     
     now = datetime.utcnow()
+    user = None
+    user_id = None
 
     # Checks if no user is logged in
     if auth_id != "null":
-        user = db.execute(
-            select(models.User)
-            .where(models.User.auth_id == auth_id)
-        ).scalar()
-
+        user = get_user_by_auth_id(auth_id, db)
         user_id = user.id
-    else:
-        user = None
-        user_id = None
 
-    # Checks if the video exists in database
+    # Checks if the video recently recorded in history in the database
     exists = db.execute(
         select(models.History)
         .filter(
@@ -138,22 +138,23 @@ async def record_to_history(video_id: str, auth_id: str, db: db_dependency) -> N
     ).scalar()
 
     # Calculates the recording cooldown to avoid unintentional duplicate history records
-    if exists:
-        cooldown = exists.played_at + timedelta(minutes=5)
-        remaining_sec = (cooldown - now).total_seconds()
-        remaining_min = remaining_sec / 60
-
-        if (cooldown > now):
-            print(f">> Wait for {round(remaining_min, 2)} minute(s) cooldown")
-            return
+    if exists and (exists.played_at + timedelta(minutes=5)) > now:
+        print(f">> Wait for 5 minutes to avoid history duplication")
+        raise HTTPException(
+            status_code=status.HTTP_304_NOT_MODIFIED,
+            detail="Wait for 5 minutes to avoid history duplication"
+        )
 
     # Checks if the app allows recording to history
     if RECORD_TO_HISTORY != "TRUE":
         print(">> Recording to history is disabled.")
-        return
+        raise HTTPException(
+            status_code=status.HTTP_202_ACCEPTED,
+            detail="Successfully processed the request to record in history"
+        )
 
     # The actual recording function
-    await cache.cache_history(
+    await cache.save_to_history(
         video_id=video_id, 
         current_user=user, 
         currentTime=now, 
