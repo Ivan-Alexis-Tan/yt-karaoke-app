@@ -7,13 +7,15 @@ from app.routes import (
     videos,
     ban, 
     users,
-    ban_request, 
+    ban_request,
+    history,
 )
 
 app = FastAPI()
 
 app.include_router(yt_api.yt_router)
 app.include_router(videos.videos_router)
+app.include_router(history.history_router)
 app.include_router(ban.ban_router)
 app.include_router(ban_request.ban_requests)
 app.include_router(users.user_router)
