@@ -1,12 +1,15 @@
 import { create } from "zustand";
-import { getVideo } from "../api/videosApi";
+import { postToHistory } from "../api/videosApi";
 
 type UseCurrentVideosStates = {
     currentSong: VideoListResponse[number] | null
     searchKey: string
     searchVideoList: VideoListResponse
     tempBannedChannels: VideoListResponse[number]["channel_title"][]
-    updateCurrentSong: (videoId: VideoType["video_id"]) => Promise<void>
+    updateCurrentSong: (
+        videoId: VideoType["video_id"], 
+        auth_id: CurrentUserResponse['auth_id']
+    ) => Promise<void>
     updateVideoList: (videoList: VideoListResponse) => void
     updateSearchKey: (key: string) => void
     updateTempBannedChannels: (video: VideoListResponse[number]["channel_title"]) => void
@@ -17,8 +20,8 @@ export const useCurrentVideo = create<UseCurrentVideosStates>((set) => ({
     searchKey: "",
     searchVideoList: [],
     tempBannedChannels: [],
-    updateCurrentSong: async (videoId: VideoType["video_id"]) => {
-        const fetched = await getVideo(videoId)
+    updateCurrentSong: async (videoId: VideoType["video_id"], auth_id: CurrentUserResponse['auth_id']) => {
+        const fetched = await postToHistory(videoId, auth_id)
         set(_ => ({ currentSong:  fetched }) )
     },
     updateVideoList: (videoList: VideoListResponse) => set(s => ({ ...s, searchVideoList: videoList}) ),

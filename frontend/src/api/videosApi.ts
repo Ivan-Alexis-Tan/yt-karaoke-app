@@ -12,13 +12,26 @@ export async function getRandomVideos(videos_per_page: number = 15, limit: numbe
 
 }
 
-export async function cacheToHistory(videoId: string, authId: CurrentUserResponse["auth_id"]| null) {
-    await fetch(`${BASE_URL}/videos/${videoId}/history?auth_id=${authId ?? null}`,
+export async function postToHistory(videoId: string, authId: CurrentUserResponse["auth_id"] | null) {
+    const params = {
+        video_id: videoId,
+        auth_id: authId ?? null,
+    }
+
+    const res = await fetch(`${BASE_URL}/history`,
         {
             headers: { "Content-Type": "application/json" },
             method: "POST",
+            body: JSON.stringify(params),
         }
     )
+
+    if (!res.ok) {
+        const body = await res.text()
+        throw new Error(`banVideo failed: ${res.status} ${body.slice(0, 300)}`)
+    }
+
+    return await res.json()
 }
 
 export async function getVideo(videoId: string) {
