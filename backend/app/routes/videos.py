@@ -110,29 +110,52 @@ async def to_next_video(init_id: str, next_id: str, db: db_dependency) -> None:
 
 
 @videos_router.post("/{video_id}/history", status_code=status.HTTP_201_CREATED)
-async def cache_to_history(video_id: str, db: db_dependency) -> None:
+async def record_to_history(video_id: str, auth_id: str, db: db_dependency) -> None:
+    """Records the video played in history in the database."""
+    
     now = datetime.utcnow()
 
-    exists = (
-        db.query(models.History)
+    # Checks if no user is logged in
+    if auth_id != "null":
+        user = db.execute(
+            select(models.User)
+            .where(models.User.auth_id == auth_id)
+        ).scalar()
+
+        user_id = user.id
+    else:
+        user = None
+        user_id = None
+
+    # Checks if the video exists in database
+    exists = db.execute(
+        select(models.History)
         .filter(
             models.History.video_id == video_id,
-            models.History.user_id == None,
+            models.History.user_id == user_id,
         )
         .order_by(models.History.played_at.desc())
-        .first()
+    ).scalar()
+
+    # Calculates the recording cooldown to avoid unintentional duplicate history records
+    if exists:
+        cooldown = exists.played_at + timedelta(minutes=5)
+        remaining_sec = (cooldown - now).total_seconds()
+        remaining_min = remaining_sec / 60
+
+        if (cooldown > now):
+            print(f">> Wait for {round(remaining_min, 2)} minute(s) cooldown")
+            return
+
+    # Checks if the app allows recording to history
+    if RECORD_TO_HISTORY != "TRUE":
+        print(">> Recording to history is disabled.")
+        return
+
+    # The actual recording function
+    await cache.cache_history(
+        video_id=video_id, 
+        current_user=user, 
+        currentTime=now, 
+        db=db
     )
-
-    if exists and (exists.played_at + timedelta(minutes=5)) > now:
-        raise HTTPException(
-            status_code=status.HTTP_304_NOT_MODIFIED,
-            detail="Wait for 5 minutes to count in history"
-        )
-
-    if RECORD_TO_HISTORY == "FALSE":
-        raise HTTPException(
-            status_code=status.HTTP_202_ACCEPTED,
-            detail="Successfully processed the request to record in history"
-        )
-
-    await cache.cache_history(video_id=video_id, db=db)
