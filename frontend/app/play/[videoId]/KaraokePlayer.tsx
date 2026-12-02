@@ -1,8 +1,5 @@
 "use client";
 
-// helper functions, etc.
-import { cacheToHistory } from "@/src/api/videosApi";
-
 type KaraokePlayerProps = {
     videoId: string
     className?: string

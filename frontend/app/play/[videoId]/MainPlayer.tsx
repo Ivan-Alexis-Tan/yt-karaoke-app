@@ -1,7 +1,7 @@
 "use client"
 
 // Next.js imports
-import { Suspense, useEffect, useState, use } from "react";
+import { useEffect, useState, use } from "react";
 import { Session } from "next-auth";
 import { useSession } from "next-auth/react";
 
@@ -9,6 +9,7 @@ import { useSession } from "next-auth/react";
 import useSongQueue, { songQueueSelector, deleteSongQueueSelector } from "@/src/utils/useSongQueue";
 import useCurrentVideo, { addCurrentSongSelector } from "@/src/utils/useCurrentVideo";
 import { usePopupWindow } from "@/src/components/PopupWindow";
+import NotifPopup, { useNotify } from "@/src/components/NotifPopup";
 
 // Components
 import KaraokePlayer from "./KaraokePlayer";
@@ -16,12 +17,8 @@ import SongNoteIcon from "@/src/svgs/SongNoteIcon";
 import SearchIcon from "@/src/svgs/SearchIcon";
 import HideIcon from "@/src/svgs/HideIcon";
 import NextSongControl from "./NextSongControl";
-import BanIcon from "@/src/svgs/BanIcon";
-import RequestBanIcon from "@/src/svgs/RequestBanIcon";
 import RightSidePane from "./RightSidePane";
-import NotifPopup, { useNotify } from "@/src/components/NotifPopup";
 import BanNotifPopup from "./BanNotifPopup";
-import { cacheToHistory } from "@/src/api/videosApi";
 import BanVideoBtn from "./BanVideoBtn";
 
 export type MainPlayerProps = {
@@ -42,29 +39,24 @@ export default function MainPlayer({ videoId, videoList, currentUser, className 
         requestSuccess: false,
     })
 
-    const user = (
-        currentUser instanceof Promise
-            ? use(currentUser)
-            : currentUser
-    )
-
     const currentVideo = useCurrentVideo(addCurrentSongSelector)
     const songQueue = useSongQueue(songQueueSelector)
     const deleteSongQueue = useSongQueue(deleteSongQueueSelector)
 
+    const user = currentUser ? use(currentUser) : null
+
     useEffect(() => {
         async function processVideo() {
             try {
-                await currentVideo(videoId)
-                await cacheToHistory(videoId, user?.auth_id as CurrentUserResponse["auth_id"])
+                await currentVideo(videoId, user?.auth_id as CurrentUserResponse["auth_id"])
             }
             catch(err) {
                 console.error(`>> ERROR: ${err}`)
             }
         }
 
-        processVideo()
-    }, [])
+        void processVideo()
+    }, [videoId, user?.auth_id])
 
     const RightPaneControls = ({ className }: { className?: string }) => {
         return (
