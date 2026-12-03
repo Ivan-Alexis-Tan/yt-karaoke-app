@@ -67,7 +67,7 @@ export default function PaginatedVideoCards({ videoList, currentUser, arrange_vi
 
             <div className="mx-auto py-2 flex justify-center">
                 {itemCount < randVidList.length
-                    && <button className="w-60 hover:bg-foreground hover:text-background border rounded-2xl"
+                    && <button className="w-60 py-1.5 hover:bg-foreground hover:text-background border rounded-2xl"
                         onClick={addPage}
                     >
                         View more

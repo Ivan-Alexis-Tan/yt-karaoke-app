@@ -70,7 +70,7 @@ export default function KaraokeVideoCard({
                 video_details={video_details} 
                 currentUser={currentUser}
                 showBanRequestSentFn={showBanRequestSentFn}
-                className="w-10 h-10 
+                className="w-10 h-10 [&_button.more-option-btn]:p-2
                     flex lg:hidden absolute bottom-2 right-2 justify-center items-center 
                     hover:[&_button.more-option-btn]:bg-(--lucent-blk-clr)
                 "
