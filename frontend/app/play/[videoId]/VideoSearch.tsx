@@ -19,7 +19,7 @@ import useCurrentVideo, {
 // Components
 import Spinner from "@/src/components/Spinner";
 import SearchIcon from "@/src/svgs/SearchIcon";
-import PaginatedVideoCards from "@/src/components/PaginatedVideoCards";
+import PaginatedVideoCards from "@/src/components/video-card/PaginatedVideoCards";
 import CloseIcon from "@/src/svgs/CloseIcon";
 
 type VideoSearchProps = {

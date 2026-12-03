@@ -5,7 +5,7 @@ import { auth } from "@/auth";
 import { getCurrentUser } from "@/src/api/auth";
 
 import VideoCardSkeleton from "@/src/components/skeletons/VideoCardSkeleton";
-import PaginatedVideoCards from "../src/components/PaginatedVideoCards";
+import PaginatedVideoCards from "../src/components/video-card/PaginatedVideoCards";
 
 
 export default async function Home() {

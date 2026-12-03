@@ -5,8 +5,8 @@ import Link from "next/link"
 import Image from "next/image"
 
 // Helpers and useHooks
-import { formatMinutesSeconds } from "../utils/helpers"
-import useCurrentVideo, { tempBannedChannelsSelector } from "../utils/useCurrentVideo";
+import { formatMinutesSeconds } from "../../utils/helpers"
+import useCurrentVideo, { tempBannedChannelsSelector } from "../../utils/useCurrentVideo";
 
 // Components
 import VideoCardOption from "./VideoCardOption";

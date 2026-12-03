@@ -1,7 +1,7 @@
 "use client";
 
 import { use } from "react"
-import PaginatedVideoCards from "@/src/components/PaginatedVideoCards";
+import PaginatedVideoCards from "@/src/components/video-card/PaginatedVideoCards";
 
 type VideoCardListProps = { 
     videoList: Promise<VideoListResponse>,

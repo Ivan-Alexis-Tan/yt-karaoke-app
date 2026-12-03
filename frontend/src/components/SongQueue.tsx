@@ -14,7 +14,7 @@ import useSongQueue, {
 
 // Components
 import LogoutComponent from "./LogoutComponent";
-import KaraokeVideoCard from "./KaraokeVideoCard";
+import KaraokeVideoCard from "./video-card/KaraokeVideoCard";
 import CloseIcon from "../svgs/CloseIcon";
 import EmptyQueueIcon from "../svgs/EmptyQueueIcon";
 import DeleteIcon from "../svgs/DeleteIcon";

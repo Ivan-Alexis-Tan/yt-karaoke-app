@@ -14,7 +14,7 @@ import { SearchMode } from "@/src/types/states";
 // Components
 import SaveSearchResult from "./SaveSearchResult";
 import LoadingSearchPage from "./LoadingSearchPage";
-import PaginatedVideoCards from "@/src/components/PaginatedVideoCards";
+import PaginatedVideoCards from "@/src/components/video-card/PaginatedVideoCards";
 
 type SearchPageProps = {
     searchParams: Promise<{query: string}>

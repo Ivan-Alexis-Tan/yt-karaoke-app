@@ -2,8 +2,8 @@
 
 import { use, useEffect, useState } from "react"
 
-import KaraokeVideoCard from "@/src/components/KaraokeVideoCard"
-import CloseIcon from "../svgs/CloseIcon"
+import KaraokeVideoCard from "@/src/components/video-card/KaraokeVideoCard"
+import CloseIcon from "../../svgs/CloseIcon"
 
 type PaginatedVideoCardsProps = {
     videoList: Promise<VideoListResponse> | VideoListResponse

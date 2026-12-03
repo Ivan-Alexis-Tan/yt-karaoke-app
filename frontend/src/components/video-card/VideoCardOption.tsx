@@ -6,22 +6,22 @@ import { useSession } from "next-auth/react";
 import { Session } from "next-auth";
 
 // Types
-import { QueueNotifType } from "../types/states"
+import { QueueNotifType } from "../../types/states"
 
 // Custom useHooks and Other Functional imports
-import useSongQueue, { addSongQueueSelector, songQueueSelector } from "../utils/useSongQueue"
-import useCurrentVideo, { updateTempBannedChannelsSelector } from "../utils/useCurrentVideo";
-import PopupWindow, { usePopupWindow } from "./PopupWindow";
-import { banVideo } from "../api/ban";
+import useSongQueue, { addSongQueueSelector, songQueueSelector } from "../../utils/useSongQueue"
+import useCurrentVideo, { updateTempBannedChannelsSelector } from "../../utils/useCurrentVideo";
+import PopupWindow, { usePopupWindow } from "../PopupWindow";
+import { banVideo } from "../../api/ban";
 
 // Components
-import AddToListIcon from "../svgs/AddToListIcon"
-import SongAddedIcon from "../svgs/SongAddedIcon"
-import QueueAlertIcon from "../svgs/QueueAlertIcon"
-import BanIcon from "../svgs/BanIcon";
-import RequestBanIcon from "../svgs/RequestBanIcon";
-import MoreOptionsIcon from "../svgs/MoreOptionsIcon";
-import BanRequestForm from "./BanRequestForm";
+import AddToListIcon from "../../svgs/AddToListIcon"
+import SongAddedIcon from "../../svgs/SongAddedIcon"
+import QueueAlertIcon from "../../svgs/QueueAlertIcon"
+import BanIcon from "../../svgs/BanIcon";
+import RequestBanIcon from "../../svgs/RequestBanIcon";
+import MoreOptionsIcon from "../../svgs/MoreOptionsIcon";
+import BanRequestForm from "../BanRequestForm";
 
 type VideoCardOptionProps = {
     video_details: VideoListResponse[number]
