@@ -2,9 +2,8 @@ from fastapi import APIRouter, BackgroundTasks, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from starlette import status
-from datetime import datetime, timedelta
+from datetime import datetime
 
-from app.core import config
 from app.db import db_dependency
 from app.schema import responses as res_schema
 from app.schema import requests as req_schema
@@ -12,7 +11,7 @@ from app.schema.mappers import mapVideoListResponse
 from app.repositories import users as users_repo
 from app.models import models
 from app.cache import cache
-from app.utils import yt_fetchers, parsers
+from app.services.video import parsed_fetched_video
 from app.services.history import record_to_history
 
 history_router = APIRouter(prefix="/api", tags=["history"])
@@ -69,8 +68,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
         return mapVideoListResponse(video)
 
     # If video not in database, fetch metadata from YouTube API then save to database
-    fetched = await yt_fetchers.req_yt_video(video_id)
-    parsed = parsers.parse_yt_video_list(fetched)
+    parsed = await parsed_fetched_video(video_id)
 
     # Background tasks for saving video and recording it to the history to the database 
     bg_tasks.add_task(
