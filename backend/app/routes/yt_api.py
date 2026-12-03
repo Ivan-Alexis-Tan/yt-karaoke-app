@@ -3,12 +3,12 @@ from sqlalchemy.orm import selectinload
 from datetime import datetime
 from typing import List
 
-from app.utils import parsers, cache, db_checkers
-from app.utils.yt_fetchers import req_yt_search
+from app.utils import cache, db_checkers
 from app.db import db_dependency
 from app.models import models
 from app.schema import responses as response_schema
 from app.schema.mappers import mapVideoListResponse
+from app.services.video import parsed_fetched_searches
 
 yt_router = APIRouter(prefix="/api/youtube", tags=["youtube"])
 
@@ -52,8 +52,8 @@ async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
     print(">>> Query not cached yet")
 
     # YT API Request Func
-    search_api = await req_yt_search(query=lowered_query, max_results=20)
-    parsed = parsers.parse_yt_search(search_api)
+    parsed_results = await parsed_fetched_searches(query=lowered_query, max_results=20)
+    parsed = parsed_results["data"]
 
     # Excluding videos of banned channels
     channel_ids = {video["channel_id"] for video in parsed}
@@ -71,7 +71,7 @@ async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
     bg_task.add_task(
         cache.async_cache_yt_search,
         query_key=lowered_query,
-        etag=search_api["etag"],
+        etag=parsed_results["etag"],
         parsed_yt_search_data=sifted,
         db=db,
     )
