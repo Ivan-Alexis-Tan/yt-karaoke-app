@@ -5,7 +5,8 @@ from app.type.yt_video_response import YTVideoListResponse
 from app.utils.helpers import duration_to_seconds
 
 def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
-    """Parsing yt search response API"""
+    """Extracting Youtube search response API's necessary data.
+    - API results could be from youtube search."""
     
     parsed = []
     items = data["items"]
@@ -31,7 +32,9 @@ def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
 
 
 def extract_yt_list_data(video_list: YTVideoListResponse) -> list[ParsedYtVideo]:
-    """Parsing yt list response API"""
+    """## Function
+    Extracting Yotube list response API's necessary data.
+    - API results could be from searching youtube video by its ID."""
     
     parsed_list = []
 
