@@ -56,6 +56,7 @@ class YtSearchResult(TypedDict):
 
 
 class YTSearchListResponse(TypedDict):
+    etag: str
     regionCode: str
     pageInfo: PageInfo
     items: list[YtSearchResult]
