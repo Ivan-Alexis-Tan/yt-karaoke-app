@@ -1,26 +1,22 @@
 from fastapi import APIRouter, Depends, BackgroundTasks, HTTPException
 from starlette import status
 from sqlalchemy import func, select, exists
-from sqlalchemy.orm import contains_eager, selectinload, joinedload
-import math
-from datetime import datetime, timedelta
+from sqlalchemy.orm import contains_eager
 from typing import List
 
 from app.models import models
 from app.db import db_dependency
-from app.core.config import RECORD_TO_HISTORY
-from app.schema import requests as request_schema
-from app.schema import responses as response_schema
-from app.utils import yt_fetchers, parsers
+from app.schema import requests as req_schema
+from app.schema import responses as res_schema
+from app.services.video import parsed_fetched_video
 from app.repositories.videos import get_video_in_db
-from app.repositories.users import get_user_by_auth_id
 from app.cache import cache
 from app.schema.mappers import mapVideoListResponse
 
 videos_router = APIRouter(prefix="/api/videos", tags=["videos"])
 
-@videos_router.get("/random", response_model=List[response_schema.VideoListResponse])
-async def get_random_videos(db: db_dependency, payload: request_schema.GetRandVideosRequest = Depends()):
+@videos_router.get("/random", response_model=List[res_schema.VideoListResponse])
+async def get_random_videos(db: db_dependency, payload: req_schema.GetRandVideosRequest = Depends()):
     stmt = (
         select(models.Video)
         .join(models.Video.channel)
@@ -42,7 +38,7 @@ async def get_random_videos(db: db_dependency, payload: request_schema.GetRandVi
     ]
 
 
-@videos_router.get("/local", response_model=List[response_schema.VideoListResponse])
+@videos_router.get("/local", response_model=List[res_schema.VideoListResponse])
 async def search_local(query: str, db: db_dependency):
     query = db.execute(
         select(models.Video)
@@ -61,7 +57,7 @@ async def search_local(query: str, db: db_dependency):
     ]
 
 
-@videos_router.get("/{video_id}", response_model=response_schema.VideoListResponse)
+@videos_router.get("/{video_id}", response_model=res_schema.VideoListResponse)
 async def get_video(video_id: str, db: db_dependency, bg_task: BackgroundTasks):
     """Checks if the video is in the database already. 
     - If saved, return the metadata of the single video.
@@ -73,15 +69,12 @@ async def get_video(video_id: str, db: db_dependency, bg_task: BackgroundTasks):
     if in_db:
         return mapVideoListResponse(in_db)
 
-    fetched = await yt_fetchers.req_yt_video(video_id)
-    parsed = parsers.parse_yt_video_list(fetched)
-
+    parsed = await parsed_fetched_video(video_id)
     bg_task.add_task(
         cache.save_videos_to_db,
         parsed_video_list=parsed,
         db=db,
     )
-
 
     return mapVideoListResponse(parsed[0])
 
@@ -97,7 +90,7 @@ async def to_next_video(init_id: str, next_id: str, db: db_dependency) -> None:
     )
 
     if exists:
-        exists.count =+ 1
+        exists.count += 1
         raise HTTPException(
             status_code=status.HTTP_204_NO_CONTENT,
             detail="Count modified."

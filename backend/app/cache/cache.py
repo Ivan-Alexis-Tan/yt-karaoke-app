@@ -4,7 +4,7 @@ from app.db import db_dependency
 from app.models import models
 from app.schema.mappers import ParsedYtVideo
 
-async def async_cache_videos(parsed_video_list: list[ParsedYtVideo], db: db_dependency) -> None:
+async def save_videos_to_db(parsed_video_list: list[ParsedYtVideo], db: db_dependency) -> None:
     """Saves videos to the database while checking the video channels exists as well.
     - Accepts parsed video list.
     - Saves video channels to database if isn't yet.
@@ -66,7 +66,7 @@ async def save_to_history(
     currentTime: datetime | None = None
 ) -> None:
     """Records video to history in the database."""
-    
+
     db.add(
         models.History(
             user_id=current_user.id if current_user is not None else None,
