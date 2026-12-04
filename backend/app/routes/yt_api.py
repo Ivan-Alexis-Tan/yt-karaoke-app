@@ -3,7 +3,8 @@ from sqlalchemy.orm import selectinload
 from datetime import datetime
 from typing import List
 
-from app.utils import cache, db_checkers
+from app.services import video as vid_service
+from app.utils import db_checkers
 from app.db import db_dependency
 from app.models import models
 from app.schema import responses as response_schema
@@ -69,7 +70,7 @@ async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
 
     # Background process for adding data to DB
     bg_task.add_task(
-        cache.async_cache_yt_search,
+        vid_service.async_cache_yt_search,
         query_key=lowered_query,
         etag=parsed_results["etag"],
         parsed_yt_search_data=sifted,
