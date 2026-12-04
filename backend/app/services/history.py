@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from app.core import config
 from app.db import db_dependency
 from app.models import models
-from app.cache import cache
+from app.repositories import history as hist_repo
 from app.schema import responses as res_schema
 
 async def record_to_history(
@@ -42,7 +42,7 @@ async def record_to_history(
         return
 
     # The actual recording function
-    await cache.save_to_history(
+    await hist_repo.save_to_history(
         video_id=video.video_id, 
         current_user=current_user, 
         currentTime=now, 

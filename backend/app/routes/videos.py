@@ -9,8 +9,7 @@ from app.db import db_dependency
 from app.schema import requests as req_schema
 from app.schema import responses as res_schema
 from app.services.video import parsed_fetched_video
-from app.repositories.videos import get_video_in_db
-from app.cache import cache
+from app.repositories import videos as vid_repo
 from app.schema.mappers import mapVideoListResponse
 
 videos_router = APIRouter(prefix="/api/videos", tags=["videos"])
@@ -64,14 +63,14 @@ async def get_video(video_id: str, db: db_dependency, bg_task: BackgroundTasks):
     - If not, fetch metadata of that single video from YouTube then parse the JSON and returns the response. 
     This also saves the fetched metadata to database in background task."""
 
-    in_db = get_video_in_db(video_id, db)
+    in_db = vid_repo.get_video_in_db(video_id, db)
 
     if in_db:
         return mapVideoListResponse(in_db)
 
     parsed = await parsed_fetched_video(video_id)
     bg_task.add_task(
-        cache.save_videos_to_db,
+        vid_repo.save_videos_to_db,
         parsed_video_list=parsed,
         db=db,
     )

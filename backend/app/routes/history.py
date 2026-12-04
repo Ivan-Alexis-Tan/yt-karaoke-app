@@ -9,8 +9,8 @@ from app.schema import responses as res_schema
 from app.schema import requests as req_schema
 from app.schema.mappers import mapVideoListResponse
 from app.repositories import users as users_repo
+from app.repositories import videos as vid_repo
 from app.models import models
-from app.cache import cache
 from app.services.video import parsed_fetched_video
 from app.services.history import record_to_history
 
@@ -72,7 +72,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
 
     # Background tasks for saving video and recording it to the history to the database 
     bg_tasks.add_task(
-        cache.save_videos_to_db,
+        vid_repo.save_videos_to_db,
         parsed_video_list=parsed,
         db=db,
     )
