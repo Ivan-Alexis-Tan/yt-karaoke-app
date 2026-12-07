@@ -1,5 +1,4 @@
 from app.type.yt_search_response import YTSearchListResponse
-from tests.test_data.types import YtSearchListTestData
 
 yt_search_result: YTSearchListResponse = {
     'kind': 'youtube#searchListResponse', 
@@ -99,7 +98,9 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'JEEPNEY - SPONGE COLA (karaoke version)', 
                 'description': "Welcome to My All Time Karaoke Channel   Don't forget to: LIKE SUBSCRIBE HIT that notification bell for more ...", 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': { 'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/heG-2TnOiaY/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'My All Time Karaoke', 
                 'liveBroadcastContent': 'none', 
@@ -116,7 +117,9 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'PASUBALI - Sponge Cola (HD KARAOKE Version)', 
                 'description': '4K ULTRA HD KARAOKE CONTENT JUST FOR YOU. Thank you for Watching! HOPE YOU ENJOY ^_^ SING IT WITH YOUR ...', 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/J3i8VAc_vYQ/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'RyScape STUDIO', 
                 'liveBroadcastContent': 'none', 
@@ -133,7 +136,9 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'MAKAPILING KA - Sponge Cola (KARAOKE Version)', 
                 'description': 'Makapiling Ka Karaoke #karaoke #karaokesongs #makapilingka by Sponge Cola (from "Sponge Cola" 2008 album) Stay tuned ...', 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/uZf59golNF0/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'KaraOcraze', 
                 'liveBroadcastContent': 'none', 
@@ -150,7 +155,9 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'CRAZY FOR YOU - SPONGE COLA (karaoke version)', 
                 'description': "Welcome to My All Time Karaoke Channel   Don't forget to: LIKE SUBSCRIBE HIT that notification bell for more ...", 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/iufUQWidHM0/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'My All Time Karaoke', 'liveBroadcastContent': 'none', 'publishTime': '2021-04-11T10:08:10Z'
             }
@@ -164,7 +171,9 @@ yt_search_result: YTSearchListResponse = {
                 'channelId': 'UC3LhPivZFKC3LTMA_Wq7cXQ', 
                 'title': 'KAY TAGAL KITANG HININTAY - Sponge Cola (Karaoke Version)', 'description': 'Song: Kay Tagal Kitang Hinintay Original Artist: Sponge Cola Instrumental Cover: \u202aCARAoke TV * Original Source:\u202c ...', 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/SQ7j9CKZByU/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'CARAoke TV', 
                 'liveBroadcastContent': 'none', 
@@ -181,7 +190,9 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'KAY TAGAL KITANG HININTAY - Sponge Cola (KARAOKE Version)', 
                 'description': 'Kay Tagal Kitang Hinintay - Sponge Cola (from "Araw Oras Tagpuan" 2011 album) Lyrics: Hawakan mo ang aking kamay at ...', 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/VjCOgLu-Buw/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'KaraOcraze', 
                 'liveBroadcastContent': 'none', 
@@ -198,52 +209,14 @@ yt_search_result: YTSearchListResponse = {
                 'title': 'TULIRO - Sponge Cola (KARAOKE Version)', 
                 'description': 'Tuliro - Sponge Cola (from "Transit" 2006 album) Lyrics: Labis ako\'y nahuhumaling Sabik sa bawat sandaling Ika\'y makapiling ...', 
                 'thumbnails': {
-                    'default': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/default.jpg', 'width': 120, 'height': 90}, 'medium': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/mqdefault.jpg', 'width': 320, 'height': 180}, 'high': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/hqdefault.jpg', 'width': 480, 'height': 360}
+                    'default': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/default.jpg', 'width': 120, 'height': 90}, 
+                    'medium': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/mqdefault.jpg', 'width': 320, 'height': 180}, 
+                    'high': {'url': 'https://i.ytimg.com/vi/NWe84SMmEqk/hqdefault.jpg', 'width': 480, 'height': 360}
                 }, 
                 'channelTitle': 'KaraOcraze', 
                 'liveBroadcastContent': 'none', 
                 'publishTime': '2022-05-11T03:46:08Z'
             }
         }
-    ]
-}
-
-test_data: YtSearchListTestData = {
-    "sample_data": {
-        **yt_search_result,
-        "items": yt_search_result['items'][:3],
-    },
-
-    "expected_output": [
-        {
-            "position": 1,
-            "video_id": 'e25XlvKe1Wk',
-            "video_title": 'Sponge Cola - Kay Tagal Kitang Hinintay (Karaoke)', 
-            "channel_id": 'UCRoAoGqqLuOIWztkcxUiYoA', 
-            "channel_title": 'Mi Balmz Karaoke Tracks',
-            "thumbnail_url": 'https://i.ytimg.com/vi/e25XlvKe1Wk/mqdefault.jpg',
-            "thumbnail_width": 320,
-            "thumbnail_height": 180,
-        },
-        {
-            "position": 2,
-            "video_id": 'gfzb3lcZjRg',
-            "video_title": 'NAKAPAGTATAKA - Sponge Cola (HD Karaoke)',
-            "channel_id": 'UCutZyApGOjqhOS-pp7yAj4Q',
-            "channel_title": 'Atomic Karaoke... ', 
-            "thumbnail_url": 'https://i.ytimg.com/vi/gfzb3lcZjRg/mqdefault.jpg',
-            "thumbnail_width": 320,
-            "thumbnail_height": 180,
-        },
-        {
-            "position": 3,
-            "video_id": 'ZD3qmtSZHTk',
-            "video_title": 'DI NA MABABAWI - Sponge Cola (KARAOKE Version)',
-            "channel_id": 'UCJ4_xcVtAkRhZ3eAEmI_r-Q',
-            "channel_title": 'KaraOcraze', 
-            "thumbnail_url": 'https://i.ytimg.com/vi/ZD3qmtSZHTk/mqdefault.jpg',
-            "thumbnail_width": 320,
-            "thumbnail_height": 180,
-        },
     ]
 }
