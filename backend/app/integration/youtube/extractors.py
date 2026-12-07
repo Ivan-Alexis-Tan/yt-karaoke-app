@@ -1,8 +1,26 @@
 from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
-from app.type.yt_search_response import YTSearchListResponse
+from app.type.yt_search_response import YTSearchListResponse, YtSearchItem
 from app.type.yt_video_response import YTVideoListResponse
 
 from app.utils.helpers import duration_to_seconds
+
+def extract_thumbnail(yt_item: YtSearchItem):
+    """## Function
+    Extracts thumbnail metadata from Youtube API response data."""
+
+    thumbnails = yt_item["snippet"]["thumbnails"]
+    qualities = thumbnails.keys()
+
+    # Thumbnail key guard
+    if "standard" in qualities:
+        return thumbnails["standard"]
+    elif "high" in qualities:
+        return thumbnails["high"]
+    elif "medium" in qualities:
+        return thumbnails["medium"]
+    else:
+        return thumbnails["default"]
+    
 
 def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
     """Extracting Youtube search response API's necessary data.
@@ -13,7 +31,8 @@ def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
 
     for idx, item in enumerate(items, start=1):
         snippet = item["snippet"]
-        thumbnail = snippet["thumbnails"]["medium"]
+
+        thumbnail = extract_thumbnail(item)
 
         data: ParsedYtSearch = {
             "position": idx,
@@ -41,15 +60,7 @@ def extract_yt_list_data(video_list: YTVideoListResponse) -> list[ParsedYtVideo]
     for video in video_list["items"]:
         snippet = video["snippet"]
 
-        thumbnail_keys = snippet["thumbnails"].keys()
-
-        # Thumbnail key guard
-        if "standard" in thumbnail_keys:
-            thumbnail = snippet["thumbnails"]["standard"]
-        elif "high" in thumbnail_keys:
-            thumbnail = snippet["thumbnails"]["high"]
-        else:
-            thumbnail = snippet["thumbnails"]["medium"]
+        thumbnail = extract_thumbnail(video)
 
         duration = video["contentDetails"]["duration"]
         statistics = video["statistics"]
@@ -62,8 +73,8 @@ def extract_yt_list_data(video_list: YTVideoListResponse) -> list[ParsedYtVideo]
             "video_id": video["id"],
             "video_title": snippet["title"],
             "thumbnail_url": thumbnail["url"],
-            "thumbnail_width": 640,
-            "thumbnail_height": 480,
+            "thumbnail_width": thumbnail["width"],
+            "thumbnail_height": thumbnail["height"],
             "channel_id": snippet['channelId'],
             "channel_title": snippet["channelTitle"],
             "duration_sec": duration_to_seconds(duration),
