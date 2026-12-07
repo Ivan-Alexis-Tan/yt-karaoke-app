@@ -1,4 +1,4 @@
-from typing import TypedDict
+from typing import TypedDict, Literal
 
 class YtThumbnailDict(TypedDict):
     url: str
@@ -11,3 +11,6 @@ class ThumbnailSnippet(TypedDict):
     medium: YtThumbnailDict | None
     standard: YtThumbnailDict | None
     high: YtThumbnailDict | None
+
+
+type ThumbnailSnippetKeys = Literal["default", "medium", "standard", "high"]
