@@ -1,34 +1,10 @@
 from typing import TypedDict
 
-class YtThumbnailDict(TypedDict):
-    url: str
-    width: int
-    height: int
-
-
-class YtThumbnailDict(TypedDict):
-    url: str
-    width: int
-    height: int
-
-
-class ThumbnailSnippet(TypedDict):
-    default: YtThumbnailDict
-    medium: YtThumbnailDict | None
-    standard: YtThumbnailDict | None
-    high: YtThumbnailDict | None
-
+from app.type.thumnail_snippet import ThumbnailSnippet
 
 class SearchResultID(TypedDict):
     kind: str
     videoId: str
-
-
-class ThumbnailSnippet(TypedDict):
-    default: YtThumbnailDict
-    medium: YtThumbnailDict | None
-    standard: YtThumbnailDict | None
-    high: YtThumbnailDict | None
 
 
 class SearchResultID(TypedDict):
@@ -41,7 +17,7 @@ class PageInfo(TypedDict):
     resultsPerPage: int
 
 
-class YTSearchResultSnippet(TypedDict):
+class YTSearchItemSnippet(TypedDict):
     publishedAt: str
     channelId: str
     title: str
@@ -50,13 +26,13 @@ class YTSearchResultSnippet(TypedDict):
     publishTime: str
 
 
-class YtSearchResult(TypedDict):
+class YtSearchItem(TypedDict):
     id: SearchResultID
-    snippet: YTSearchResultSnippet
+    snippet: YTSearchItemSnippet
 
 
 class YTSearchListResponse(TypedDict):
     etag: str
     regionCode: str
     pageInfo: PageInfo
-    items: list[YtSearchResult]
+    items: list[YtSearchItem]

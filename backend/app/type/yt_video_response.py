@@ -1,6 +1,6 @@
 from typing import TypedDict
 
-from app.type.yt_search_response import ThumbnailSnippet
+from app.type.thumnail_snippet import ThumbnailSnippet
 
 class VideoStatistics(TypedDict):
     viewCount: str
@@ -14,7 +14,7 @@ class VideoContentDetails(TypedDict):
     definition: str
 
 
-class YTVideoResultSnippet(TypedDict):
+class YTVideoItemSnippet(TypedDict):
     publishedAt: str
     channelId: str
     title: str
@@ -23,14 +23,14 @@ class YTVideoResultSnippet(TypedDict):
     tags: list[str]
     categoryId: str
     publishTime: str
+    
 
-
-class YtVideoResult(TypedDict):
+class YtVideoItem(TypedDict):
     id: str
-    snippet: YTVideoResultSnippet
+    snippet: YTVideoItemSnippet
     contentDetails: VideoContentDetails
     statistics: VideoStatistics
 
 
 class YTVideoListResponse(TypedDict):
-    items: list[YtVideoResult]
+    items: list[YtVideoItem]
