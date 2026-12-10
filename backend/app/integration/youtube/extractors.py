@@ -2,7 +2,7 @@ from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 from app.type.yt_search_response import YTSearchListResponse, YtSearchItem
 from app.type.yt_video_response import YTVideoListResponse
 
-from app.utils.helpers import duration_to_seconds
+from app.utils.converters import duration_to_seconds
 
 def extract_thumbnail(yt_item: YtSearchItem):
     """## Function

@@ -1,4 +1,12 @@
 def duration_to_seconds(duration: str) -> int:
+    """## Function
+    Converts Youtube ISO 8601 duration format into seconds.
+
+    *Examples*:
+    - `'PT3M23S'` -> `203`
+    - `'PT4M1S'`  -> `241`
+    - `'PT1H5M9S'`  -> `3_909`"""
+
     duration = duration.removeprefix("PT")
     time = {
         "hour": 0,
@@ -8,7 +16,7 @@ def duration_to_seconds(duration: str) -> int:
 
     if "H" in duration:
         hour, duration = duration.split("H")
-        time["hour"] = hour * 60 * 60
+        time["hour"] = int(hour) * 60 * 60
 
     if "M" in duration:
         minutes, duration = duration.split('M')
