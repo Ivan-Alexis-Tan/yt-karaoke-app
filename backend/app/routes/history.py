@@ -7,7 +7,7 @@ from datetime import datetime
 from app.db import db_dependency
 from app.schema import responses as res_schema
 from app.schema import requests as req_schema
-from app.schema.mappers import mapVideoListResponse
+from app.schema.mappers import map_videoList_response
 from app.repositories import users as users_repo
 from app.repositories import videos as vid_repo
 from app.models import models
@@ -65,7 +65,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
             now=now,
             db=db,
         )
-        return mapVideoListResponse(video)
+        return map_videoList_response(video)
 
     # If video not in database, fetch metadata from YouTube API then save to database
     parsed = await parsed_fetched_video(video_id)
@@ -77,7 +77,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
         db=db,
     )
 
-    video = mapVideoListResponse(parsed[0])     # Maps parsed video metadata
+    video = map_videoList_response(parsed[0])     # Maps parsed video metadata
     bg_tasks.add_task(
         record_to_history,
         video=video,

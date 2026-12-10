@@ -8,7 +8,7 @@ from app.utils import db_checkers
 from app.db import db_dependency
 from app.models import models
 from app.schema import responses as response_schema
-from app.schema.mappers import mapVideoListResponse
+from app.schema.mappers import map_videoList_response
 from app.services.video import parsed_fetched_searches
 
 yt_router = APIRouter(prefix="/api/youtube", tags=["youtube"])
@@ -46,7 +46,7 @@ async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
             sifted = db_returned
         
         return [
-            mapVideoListResponse(video)
+            map_videoList_response(video)
             for video in sifted
         ]
 
@@ -78,6 +78,6 @@ async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
     )
 
     return [
-        mapVideoListResponse(video)
+        map_videoList_response(video)
         for video in sifted
     ]

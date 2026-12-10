@@ -10,7 +10,7 @@ from app.schema import requests as req_schema
 from app.schema import responses as res_schema
 from app.services.video import parsed_fetched_video
 from app.repositories import videos as vid_repo
-from app.schema.mappers import mapVideoListResponse
+from app.schema.mappers import map_videoList_response
 
 videos_router = APIRouter(prefix="/api/videos", tags=["videos"])
 
@@ -32,7 +32,7 @@ async def get_random_videos(db: db_dependency, payload: req_schema.GetRandVideos
     pulled = db.execute(stmt).scalars().all()
 
     return [
-        mapVideoListResponse(video)
+        map_videoList_response(video)
         for video in pulled
     ]
 
@@ -51,7 +51,7 @@ async def search_local(query: str, db: db_dependency):
     ).scalars().all()
 
     return [
-        mapVideoListResponse(video)
+        map_videoList_response(video)
         for video in query
     ]
 
@@ -66,7 +66,7 @@ async def get_video(video_id: str, db: db_dependency, bg_task: BackgroundTasks):
     in_db = vid_repo.get_video_in_db(video_id, db)
 
     if in_db:
-        return mapVideoListResponse(in_db)
+        return map_videoList_response(in_db)
 
     parsed = await parsed_fetched_video(video_id)
     bg_task.add_task(
@@ -75,7 +75,7 @@ async def get_video(video_id: str, db: db_dependency, bg_task: BackgroundTasks):
         db=db,
     )
 
-    return mapVideoListResponse(parsed[0])
+    return map_videoList_response(parsed[0])
 
 
 @videos_router.post("/next_video", status_code=status.HTTP_201_CREATED)

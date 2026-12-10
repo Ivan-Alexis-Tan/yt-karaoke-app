@@ -3,7 +3,7 @@ from app.models import models
 
 from app.schema.responses import VideoListResponse
 
-def mapVideoListResponse(video: ParsedYtVideo | ParsedYtSearch | models.Video) -> VideoListResponse:
+def map_videoList_response(video: ParsedYtVideo | ParsedYtSearch | models.Video) -> VideoListResponse:
     if isinstance(video, models.Video):
         return VideoListResponse(
             video_id=video.video_id,
