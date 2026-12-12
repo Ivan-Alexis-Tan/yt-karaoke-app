@@ -51,7 +51,7 @@ class OperVideoList:
 
         if isinstance(id_or_idx, str):          
             for item in self.items:
-                if item['id'] == id:
+                if item['id'] == id_or_idx:
                     return item['snippet']
 
 
@@ -61,7 +61,7 @@ class OperVideoList:
 
         if isinstance(id_or_idx, str):          
             for item in self.items:
-                if item['id'] == id:
+                if item['id'] == id_or_idx:
                     return item['snippet']['thumbnails']
 
 
@@ -71,7 +71,7 @@ class OperVideoList:
 
         if isinstance(id_or_idx, str):          
             for item in self.items:
-                if item['id'] == id:
+                if item['id'] == id_or_idx:
                     return item
 
         return None
