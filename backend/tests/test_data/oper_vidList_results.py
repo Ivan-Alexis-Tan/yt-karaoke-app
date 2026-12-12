@@ -9,7 +9,7 @@ class OperVideoList:
         self.items = spongecola_videos['items']
 
 
-    def get_response_data(self, start: int = 0, end: int | None = None, include_idx: list[int] = []) -> YTVideoListResponse:
+    def get_response_data(self, start: int = 0, end: int | None = None, include_idx: list[int] | None = None) -> YTVideoListResponse:
         """## Function
         Returns a response data of Youtube API with similar JSON structure.
         
@@ -22,7 +22,7 @@ class OperVideoList:
             start = item_len - 1
 
         # End Param control and items output
-        if include_idx:
+        if include_idx is not None:
             # Prioritizes `include_idx` if passed, even either `start` and `end` or both was passed as well
             items = []
             for idx in include_idx:
