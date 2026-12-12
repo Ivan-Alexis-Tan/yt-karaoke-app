@@ -32,5 +32,12 @@ class YtVideoItem(TypedDict):
     statistics: VideoStatistics
 
 
+class VideoListPageInfo(TypedDict):
+    totalResults: int
+    resultsPerPage: int
+
+
 class YTVideoListResponse(TypedDict):
+    etag: str
     items: list[YtVideoItem]
+    pageInfo: VideoListPageInfo
