@@ -2,7 +2,7 @@
 from typing import TypedDict, List
 
 # Types
-from tests.integration.youtube.test_data import search_list_test_data
+from tests.integration.youtube.data_prep import search_list_test_data
 from tests.test_data.oper_vidList_results import OperVideoList
 from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 from app.schema.responses import VideoListResponse

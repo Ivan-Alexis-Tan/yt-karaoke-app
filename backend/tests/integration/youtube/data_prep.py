@@ -7,14 +7,15 @@ from app.type.yt_search_response import YtSearchItem
 from tests.test_data.types import YtSearchListTestData
 
 # App files
-from tests.test_data.oper_search_result import get_item_by_id
-from tests.test_data.yt_search_result import yt_search_result
+from tests.test_data.oper_search_result import OperSearchList
+from tests.test_data.oper_vidList_results import OperVideoList
 
+oper = OperSearchList()
 
 search_list_test_data: YtSearchListTestData = {
     "sample_data": {
-        **yt_search_result,
-        "items": yt_search_result['items'][:3],
+        **oper.data,
+        "items": oper.items[:3],
     },
 
     "expected_output": [
@@ -65,12 +66,14 @@ class ThumbnailKeyGuardParam(TypedDict):
 
 
 def thumbnail_key_guard_params() -> ThumbnailKeyGuardParam:
+    oper = OperVideoList()
+
     videos: Dict[int, Union[YtSearchItem, None]] = {
-        1: get_item_by_id("e25XlvKe1Wk"),
-        2: get_item_by_id("gfzb3lcZjRg"),
-        3: get_item_by_id("ZD3qmtSZHTk"),
-        4: get_item_by_id("heG-2TnOiaY"),
-        5: get_item_by_id("J3i8VAc_vYQ"),
+        1: oper.get_item("e25XlvKe1Wk"),
+        2: oper.get_item("gfzb3lcZjRg"),
+        3: oper.get_item("ZD3qmtSZHTk"),
+        4: oper.get_item("heG-2TnOiaY"),
+        5: oper.get_item("J3i8VAc_vYQ"),
     }
     
     return {
