@@ -1,6 +1,7 @@
 from typing import TypedDict
 
 from app.type.thumnail_snippet import ThumbnailSnippet
+from app.type.yt_response_kind import YtVideoKind, YtVideoListKind
 
 class VideoStatistics(TypedDict):
     viewCount: str
@@ -26,6 +27,7 @@ class YTVideoItemSnippet(TypedDict):
     
 
 class YtVideoItem(TypedDict):
+    kind: YtVideoKind
     id: str
     snippet: YTVideoItemSnippet
     contentDetails: VideoContentDetails
@@ -38,6 +40,7 @@ class VideoListPageInfo(TypedDict):
 
 
 class YTVideoListResponse(TypedDict):
+    kind: YtVideoListKind
     etag: str
     items: list[YtVideoItem]
     pageInfo: VideoListPageInfo
