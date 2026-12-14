@@ -25,6 +25,9 @@ def extract_thumbnail(yt_item: YtSearchItem):
 def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
     """Extracting Youtube search response API's necessary data.
     - API results could be from youtube search."""
+
+    if data["kind"] != "youtube#searchListResponse":
+        raise ValueError("Must pass a 'youtube#searchListResponse' kind.")
     
     parsed = []
     items = data["items"]
@@ -50,10 +53,13 @@ def extract_yt_search_data(data: YTSearchListResponse) -> list[ParsedYtSearch]:
     return parsed
 
 
-def extract_yt_list_data(video_list: YTVideoListResponse) -> list[ParsedYtVideo]:
+def extract_yt_list_data(video_list: YTVideoListResponse) -> list[ParsedYtVideo] | None:
     """## Function
     Extracting Yotube list response API's necessary data.
     - API results could be from searching youtube video by its ID."""
+
+    if video_list["kind"] != "youtube#videoListResponse":
+        raise ValueError("Must pass a 'youtube#videoListResponse' kind.")
     
     parsed_list = []
 
