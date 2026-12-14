@@ -16,6 +16,14 @@ def oper() -> OperVideoList:
     return OperVideoList()
 
 
+def test_OperVideoList_attribs(oper: OperVideoList):
+    assert oper.data == spongecola_videos
+    assert oper.items == spongecola_videos["items"]
+    assert oper.item_len == len(spongecola_videos["items"])
+    assert oper.kind == spongecola_videos["kind"]
+    assert oper.page_info == spongecola_videos["pageInfo"]
+
+
 @pytest.mark.parametrize("start, end, include_idx, expected", [
     (0, None, None, spongecola_videos),
     (7, None, None, {
