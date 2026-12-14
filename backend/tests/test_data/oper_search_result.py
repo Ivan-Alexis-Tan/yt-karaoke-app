@@ -1,44 +1,63 @@
+from typing import Literal
+
 # Youtube Search Result
 from tests.test_data.yt_search_result import yt_search_result
 
-def get_item_by_id(video_id: str):
-    items = yt_search_result['items']
+item_id_literals = Literal[
+    "e25XlvKe1Wk",
+    "gfzb3lcZjRg",
+    "ZD3qmtSZHTk",
+    "heG-2TnOiaY",
+    "J3i8VAc_vYQ",
+    "uZf59golNF0",
+    "iufUQWidHM0",
+    "SQ7j9CKZByU",
+    "VjCOgLu-Buw",
+    "NWe84SMmEqk",
+]
 
-    for item in items:
-        if item['id']['videoId'] == video_id:
-            return item
-
-
-def get_item_thumbnails(item_no: int):
-    items = yt_search_result['items']
-
-    return items[item_no]['snippet']['thumbnails']
-
-
-def get_item_snippet(item_no: int):
-    return yt_search_result['items'][item_no]
-
-
-# def pick_thumbnail_res(item_no: int, quality: list[ThumbnailSnippetKeys]):
-#     item = yt_search_result['items'][item_no]
-#     thumbnails = item['snippet']['thumbnails']
-
-#     picked = {}
-#     for qual, data in thumbnails.items():
-#         if qual in quality:
-#             print(f"{qual = }")
-#             picked[qual] = data
-    
-#     return picked
+item_ids = (
+    "e25XlvKe1Wk",
+    "gfzb3lcZjRg",
+    "ZD3qmtSZHTk",
+    "heG-2TnOiaY",
+    "J3i8VAc_vYQ",
+    "uZf59golNF0",
+    "iufUQWidHM0",
+    "SQ7j9CKZByU",
+    "VjCOgLu-Buw",
+    "NWe84SMmEqk",
+)
 
 
-# def omit_thumbnail_res(item_no: int, quality: list[ThumbnailSnippetKeys]):
-#     item = yt_search_result['items'][item_no]
-#     thumbnails = item['snippet']['thumbnails']
+class OperSearchList:
+    def __init__(self):
+        self.data = yt_search_result
+        self.kind = yt_search_result["kind"]
+        self.page_info = yt_search_result["pageInfo"]
+        self.items = yt_search_result['items']
+        self.items_len = len(yt_search_result['items'])
+        self.item_ids = item_ids
 
-#     picked = {}
-#     for qual, data in thumbnails.items():
-#         if qual not in quality:
-#             picked[qual] = data
-    
-#     return picked
+
+    def get_item(self, id_or_idx: item_id_literals | int):
+        if isinstance(id_or_idx, int):
+            if id_or_idx >= self.items_len:
+                return None
+            
+            return self.items[id_or_idx]
+
+        if isinstance(id_or_idx, str):
+            for item in self.items:
+                if item['id'] == id_or_idx:
+                    return item
+
+
+    def get_item_ids(self):
+        return self.item_ids
+
+
+    def get_thumbnails(self, id_or_idx: str | int):
+        item = self.get_items(id_or_idx)
+        
+        return item['snippet']['thumbnails'] if item is not None else None
