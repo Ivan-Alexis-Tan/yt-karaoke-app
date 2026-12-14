@@ -145,7 +145,7 @@ def test_get_channel_title(oper: OperVideoList, id_or_idx: str | int, expected: 
     assert oper.get_channel_title(id_or_idx) == expected
 
 
-get_thumbnail_qly_params: list[tuple[str | int, ThumbnailSnippetKeys, YtThumbnailDict]] = [
+get_thumbnail_qly_params: list[tuple[str | int, ThumbnailSnippetKeys, YtThumbnailDict | None]] = [
     (1, "default", items[1]["snippet"]["thumbnails"]["default"]),
     (1, "medium", items[1]["snippet"]["thumbnails"]["medium"]),
     (1, "standard", items[1]["snippet"]["thumbnails"]["standard"]),
