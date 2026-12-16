@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.models import models
 from tests.conftest import db_session
 
+# Helper functions and Fixtures =============================================
 def get_channel_by_id(db_session: Session, channel_id: str) -> models.Channel | None:
     return db_session.execute(
         select(models.Channel)
@@ -25,6 +26,7 @@ def create_channel(db_session):
     return channel
 
 
+# Test Functions ===============================================================
 @pytest.mark.usefixtures("create_channel")
 def test_create_channel(db_session):
     channel = get_channel_by_id(db_session, "e25XlvKe1Wk")
@@ -50,3 +52,6 @@ def test_delete_channel(db_session, create_channel):
 
     deleted = get_channel_by_id(db_session, "e25XlvKe1Wk")
     assert deleted is None
+
+    with pytest.raises(AttributeError):
+        deleted.channel_id
