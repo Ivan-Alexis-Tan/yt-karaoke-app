@@ -1,6 +1,6 @@
 from typing import Literal
 
-from app.type.thumnail_snippet import ThumbnailSnippetKeys
+from app.type.thumnail_snippet import ThumbnailSnippetKeys, YtThumbnailDict
 from app.type.yt_video_response import YTVideoListResponse
 
 from tests.test_data.yt_video_list_result import spongecola_videos
@@ -106,7 +106,7 @@ class OperVideoList:
         return item["snippet"]['channelTitle'] if item is not None else None
 
 
-    def get_thumbnail_qlty(self, id_or_idx: item_id | int, quality: ThumbnailSnippetKeys):
+    def get_thumbnail_qlty(self, id_or_idx: item_id | int, quality: ThumbnailSnippetKeys) -> YtThumbnailDict | None:
         item = self.get_item(id_or_idx)
 
         return item['snippet']['thumbnails'].get(quality) if item is not None else None
