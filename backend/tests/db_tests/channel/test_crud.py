@@ -16,9 +16,9 @@ def get_channel_by_id(db_session: Session, channel_id: str) -> models.Channel | 
 @pytest.fixture
 def create_channel(db_session):
     channel = models.Channel(
-            channel_id = "e25XlvKe1Wk",
-            name = "Test Channel",
-        )
+        channel_id = "e25XlvKe1Wk",
+        name = "Test Channel",
+    )
     
     db_session.add(channel)
     db_session.flush()
