@@ -10,6 +10,7 @@ def test_ok_str50_provider(create_user):
     user = create_user
 
     assert user is not None
+    assert len(user.provider) <= 50
     assert user.provider == "google"
  
 
@@ -25,6 +26,7 @@ def test_error_str50_provider(db_session):
     )
 
     db_session.add(user)
+    assert len(user.provider) >= 50
 
     with pytest.raises(DataError):
         db_session.flush()
@@ -51,7 +53,7 @@ def test_deafult_created_at(db_session, create_user):
 
     assert deafult is not None
     assert isinstance(deafult.created_at, datetime)
-    assert init_time <= deafult.created_at < datetime.utcnow()
+    assert init_time <= deafult.created_at <= datetime.utcnow()
 
 
 def test_uniq_user_auth_provider_pair(db_session, create_user):

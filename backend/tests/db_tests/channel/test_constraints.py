@@ -26,6 +26,7 @@ def test_ok_str50_ch_name(create_channel):
     ok_channel = create_channel
 
     assert ok_channel is not None
+    assert len(ok_channel.name) <= 50
     assert ok_channel.channel_id == "e25XlvKe1Wk"
     assert ok_channel.name == "Test Channel"
 
@@ -36,6 +37,7 @@ def test_error_str50_ch_name(db_session):
         name = "Test channel 2" * 5
     )
 
+    assert len(error_channel.name) >= 50
     db_session.add(error_channel)
 
     with pytest.raises(DataError):
