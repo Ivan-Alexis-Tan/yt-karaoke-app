@@ -6,7 +6,7 @@ from app.type.yt_video_response import YTVideoListResponse, YtVideoItem
 from app.type.thumnail_snippet import ThumbnailSnippet, ThumbnailSnippetKeys, YtThumbnailDict
 
 # App files
-from tests.test_data.oper_vidList_results import OperVideoList
+from tests.test_data.oper_vidList_results import OperVideoList, ChannelID
 from tests.test_data.yt_video_list_result import spongecola_videos
 
 items = spongecola_videos["items"]
@@ -178,11 +178,35 @@ def test_get_thumbnail_qlty(
 
 
 @pytest.mark.parametrize("id_or_idx, expected", [
-    (5, items[5]["contentDetails"]["duration"]),
-    ("e25XlvKe1Wk", items[0]["contentDetails"]["duration"]),
+    (5, "PT4M10S"),             # channel_id of uZf59golNF0
+    ("e25XlvKe1Wk", "PT4M55S"),
     ("A25XlvKe1Wk", None),
     (-1, None),
     (100, None),
 ])
-def test_get_duration(oper: OperVideoList, id_or_idx: str | int, expected: str | None):
+def test_get_duration_ISO8601_frmt(oper: OperVideoList, id_or_idx: str | int, expected: str | None):
     assert oper.get_duration(id_or_idx) == expected
+
+
+@pytest.mark.parametrize("id_or_idx, expected", [
+    (5, 250),                   # channel_id of uZf59golNF0
+    ("e25XlvKe1Wk", 295),
+    ("A25XlvKe1Wk", None),
+    (-1, None),
+    (100, None),
+])
+def test_get_duration_sec_frmt(oper: OperVideoList, id_or_idx: str | int, expected: int | None):
+    assert oper.get_duration(id_or_idx, frmt="seconds") == expected
+
+@pytest.mark.parametrize("channel_id, expected", [
+    ("UCJ4_xcVtAkRhZ3eAEmI_r-Q", [
+        OperVideoList().get_item("ZD3qmtSZHTk"),
+        OperVideoList().get_item("uZf59golNF0"),
+        OperVideoList().get_item("NWe84SMmEqk"),
+        OperVideoList().get_item("VjCOgLu-Buw"),
+    ]),
+    ("UCRoAoGqqLuOIWztkcxUiYoA", [OperVideoList().get_item("e25XlvKe1Wk")]),
+    ("UCJ4_xcVtAkRhZ3eAEmI_x-Z", None)
+])
+def test_get_videos_by_ch_id(oper: OperVideoList, channel_id: str, expected: None | list[YtVideoItem]):
+    assert oper.get_videos_by_ch_id(channel_id) == expected

@@ -2,10 +2,11 @@ from typing import Literal
 
 from app.type.thumnail_snippet import ThumbnailSnippetKeys, YtThumbnailDict
 from app.type.yt_video_response import YTVideoListResponse
+from app.utils.converters import duration_to_seconds
 
 from tests.test_data.yt_video_list_result import spongecola_videos
 
-item_id = Literal[
+VideoID = Literal[
     "e25XlvKe1Wk",
     "gfzb3lcZjRg",
     "ZD3qmtSZHTk",
@@ -16,6 +17,15 @@ item_id = Literal[
     "J3i8VAc_vYQ",
     "NWe84SMmEqk",
     "VjCOgLu-Buw",
+]
+
+ChannelID = Literal[
+    "UCRoAoGqqLuOIWztkcxUiYoA",
+    "UCutZyApGOjqhOS-pp7yAj4Q",
+    "UCJ4_xcVtAkRhZ3eAEmI_r-Q",
+    "UCwU0jKwBA9pDysMi2uewNMw",
+    "UC3LhPivZFKC3LTMA_Wq7cXQ",
+    "UC-BjrRzAujV2glTNKcwEG0g",
 ]
 
 class OperVideoList:
@@ -61,7 +71,7 @@ class OperVideoList:
         }
 
 
-    def get_item(self, id_or_idx: item_id | int):
+    def get_item(self, id_or_idx: VideoID | int):
         if isinstance(id_or_idx, int):
             if 0 > id_or_idx or id_or_idx >= len(self.items):
                 return None
@@ -82,37 +92,60 @@ class OperVideoList:
         return item['id'] if item is not None else None
 
 
-    def get_thumbnails(self, id_or_idx: item_id | int):
+    def get_thumbnails(self, id_or_idx: VideoID | int):
         item = self.get_item(id_or_idx)
         
         return item['snippet']['thumbnails'] if item is not None else None
 
 
-    def get_title(self, id_or_idx: item_id | int):
+    def get_title(self, id_or_idx: VideoID | int):
         item = self.get_item(id_or_idx)
 
         return item['snippet']['title'] if item is not None else None
 
 
-    def get_channel_id(self, id_or_idx: item_id | int):
+    def get_channel_id(self, id_or_idx: VideoID | int):
         item = self.get_item(id_or_idx)
 
         return item['snippet']['channelId'] if item is not None else None
 
 
-    def get_channel_title(self, id_or_idx: item_id | int):
+    def get_channel_title(self, id_or_idx: VideoID | int):
         item = self.get_item(id_or_idx)
 
         return item["snippet"]['channelTitle'] if item is not None else None
 
 
-    def get_thumbnail_qlty(self, id_or_idx: item_id | int, quality: ThumbnailSnippetKeys) -> YtThumbnailDict | None:
+    def get_thumbnail_qlty(self, id_or_idx: VideoID | int, quality: ThumbnailSnippetKeys) -> YtThumbnailDict | None:
         item = self.get_item(id_or_idx)
 
         return item['snippet']['thumbnails'].get(quality) if item is not None else None
 
 
-    def get_duration(self, id_or_idx: item_id | int):
+    def get_duration(self, id_or_idx: VideoID | int, frmt: Literal["seconds", "ISO8601"] = "ISO8601"):
         item = self.get_item(id_or_idx)
 
-        return item['contentDetails']['duration'] if item is not None else None
+        if not item:
+            return None
+
+        duration = item['contentDetails']['duration']
+
+        if frmt == "seconds":
+            return duration_to_seconds(duration)
+
+        return duration
+
+
+    def get_videos_by_ch_id(self, channel_id: ChannelID):
+        if channel_id not in channel_ids:
+            return None
+
+        videos = []
+
+        for item in self.items:
+            item_ch_id = item["snippet"]["channelId"]
+
+            if item_ch_id == channel_id:
+                videos.append(item)
+
+        return videos if len(videos) > 0 else None
