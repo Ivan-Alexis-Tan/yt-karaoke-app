@@ -28,6 +28,15 @@ ChannelID = Literal[
     "UC-BjrRzAujV2glTNKcwEG0g",
 ]
 
+channel_ids = (
+    "UCRoAoGqqLuOIWztkcxUiYoA",
+    "UCutZyApGOjqhOS-pp7yAj4Q",
+    "UCJ4_xcVtAkRhZ3eAEmI_r-Q",
+    "UCwU0jKwBA9pDysMi2uewNMw",
+    "UC3LhPivZFKC3LTMA_Wq7cXQ",
+    "UC-BjrRzAujV2glTNKcwEG0g",
+)
+
 class OperVideoList:
     def __init__(self):
         self.data = spongecola_videos
