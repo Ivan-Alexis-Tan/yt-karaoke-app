@@ -5,6 +5,7 @@ from app.type.yt_video_response import YTVideoListResponse
 from app.utils.converters import duration_to_seconds
 
 from tests.test_data.yt_video_list_result import spongecola_videos
+from app.models import models
 
 VideoID = Literal[
     "e25XlvKe1Wk",
@@ -36,6 +37,8 @@ channel_ids = (
     "UC3LhPivZFKC3LTMA_Wq7cXQ",
     "UC-BjrRzAujV2glTNKcwEG0g",
 )
+
+DurationFormat = Literal["seconds", "ISO8601"]
 
 class OperVideoList:
     def __init__(self):
@@ -131,7 +134,7 @@ class OperVideoList:
         return item['snippet']['thumbnails'].get(quality) if item is not None else None
 
 
-    def get_duration(self, id_or_idx: VideoID | int, frmt: Literal["seconds", "ISO8601"] = "ISO8601"):
+    def get_duration(self, id_or_idx: VideoID | int, frmt: DurationFormat = "ISO8601"):
         item = self.get_item(id_or_idx)
 
         if not item:
@@ -158,3 +161,25 @@ class OperVideoList:
                 videos.append(item)
 
         return videos if len(videos) > 0 else None
+
+
+    def mk_video_model_obj(self, id_or_idx: VideoID | int, thumbnail_qlty: ThumbnailSnippetKeys = "default"):
+        if not self.get_item(id_or_idx):
+            raise ValueError("Can't find video ID or index.")
+
+        thumbnail = self.get_thumbnail_qlty(id_or_idx, thumbnail_qlty)
+        ch_id = self.get_channel_id(id_or_idx)
+
+        return models.Video(
+            video_id = self.get_video_id(id_or_idx),
+            title = self.get_title(id_or_idx),
+            channel_id = ch_id,
+            thumbnail_url = thumbnail.get("url"),
+            thumbnail_width = thumbnail.get("width"),
+            thumbnail_height = thumbnail.get("height"),
+            duration_sec = self.get_duration(id_or_idx, frmt="seconds"),
+            channel = models.Channel(
+                channel_id = ch_id,
+                name = self.get_channel_title(id_or_idx),
+            ),
+        )

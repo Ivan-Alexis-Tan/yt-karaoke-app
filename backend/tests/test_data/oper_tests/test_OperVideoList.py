@@ -1,12 +1,14 @@
 # Python imports
 import pytest
+from typing import Literal
 
 # Types
 from app.type.yt_video_response import YTVideoListResponse, YtVideoItem
 from app.type.thumnail_snippet import ThumbnailSnippet, ThumbnailSnippetKeys, YtThumbnailDict
+from app.models import models
 
 # App files
-from tests.test_data.oper_vidList_results import OperVideoList, ChannelID
+from tests.test_data.oper_vidList_results import OperVideoList, DurationFormat
 from tests.test_data.yt_video_list_result import spongecola_videos
 
 items = spongecola_videos["items"]
@@ -210,3 +212,53 @@ def test_get_duration_sec_frmt(oper: OperVideoList, id_or_idx: str | int, expect
 ])
 def test_get_videos_by_ch_id(oper: OperVideoList, channel_id: str, expected: None | list[YtVideoItem]):
     assert oper.get_videos_by_ch_id(channel_id) == expected
+
+
+@pytest.mark.parametrize("id_or_idx, expected", [
+    (0, models.Video(                               # Correct index
+        video_id="e25XlvKe1Wk",
+        title="Sponge Cola - Kay Tagal Kitang Hinintay (Karaoke)",
+        channel_id="UCRoAoGqqLuOIWztkcxUiYoA",
+        thumbnail_url="https://i.ytimg.com/vi/e25XlvKe1Wk/sddefault.jpg",
+        thumbnail_width=640,
+        thumbnail_height=480,
+        duration_sec=295,
+            channel=models.Channel(
+                channel_id="UCRoAoGqqLuOIWztkcxUiYoA",
+                name="Mi Balmz Karaoke Tracks",
+            ),
+    )),
+    ("e25XlvKe1Wk", models.Video(                   # Correct video ID
+        video_id="e25XlvKe1Wk",
+        title="Sponge Cola - Kay Tagal Kitang Hinintay (Karaoke)",
+        channel_id="UCRoAoGqqLuOIWztkcxUiYoA",
+        thumbnail_url="https://i.ytimg.com/vi/e25XlvKe1Wk/sddefault.jpg",
+        thumbnail_width=640,
+        thumbnail_height=480,
+        duration_sec=295,
+            channel=models.Channel(
+                channel_id="UCRoAoGqqLuOIWztkcxUiYoA",
+                name="Mi Balmz Karaoke Tracks",
+            ),
+    )),
+    ("e25XlvKe1WZ", "error"),                       # Non-existing video ID
+    (20, "error"),                                  # Index not between 0 and 9
+    (-1, "error")                                   # Index less than 0
+])
+def test_mk_video_model_obj(oper: OperVideoList, id_or_idx: str | int, expected: models.Video | Literal["error"]):
+    if expected == "error":
+        with pytest.raises(ValueError, match="Can't find video ID or index."):
+            oper.mk_video_model_obj(id_or_idx, "standard")
+
+    else:
+        video = oper.mk_video_model_obj(id_or_idx, "standard")
+
+        assert video is not None
+        assert video.video_id  == expected.video_id
+        assert video.channel_id == video.channel.channel_id
+        assert video.channel_id == expected.channel_id
+        assert video.thumbnail_url == expected.thumbnail_url
+        assert video.thumbnail_height == expected.thumbnail_height
+        assert video.thumbnail_width == expected.thumbnail_width
+        assert video.duration_sec == expected.duration_sec
+        assert video.channel.name == expected.channel.name
