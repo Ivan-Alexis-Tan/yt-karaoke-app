@@ -1,5 +1,5 @@
-from tests.test_data.types import YtVideoListTestData
 from app.type.yt_video_response import YTVideoListResponse
+from tests.test_data.types import YtVideoListTestData
 
 spongecola_videos: YTVideoListResponse = {
   "kind": "youtube#videoListResponse",
@@ -456,7 +456,7 @@ spongecola_videos: YTVideoListResponse = {
         "publishedAt": "2025-08-02T08:30:12Z",
         "channelId": "UC3LhPivZFKC3LTMA_Wq7cXQ",
         "title": "KAY TAGAL KITANG HININTAY - Sponge Cola (Karaoke Version)",
-        "description": "Song: Kay Tagal Kitang Hinintay\nOriginal Artist: Sponge Cola\nInstrumental Cover: ‪CARAoke TV\n\n*\n\nOriginal Source: https://youtu.be/IlxiBhquvEc?si=JVbFgoO-poPGhQO_\n\n*\n\nApps use in this video:\n\nLyrics: Youtube Movie Maker\nInstrumental song: FL Studio\n\n*\n\nDon’t forget to hit the notification bell. Thank you for watching!\nWe hope you enjoy the video, let us know about it by leaving a comment below.\nWe love reading your comments!\n\n*\n\nDon’t hesitate and feel free to use our track in your own YouTube Channels\nand just relax, chill, and let your heart sing.\n\n*\n\nDisclaimer: We do not own this song; this is only a karaoke cover version.\nAll rights and credits belong to the rightful owners.\nNo copyright infringement intended.\nThe contents of this channel are for entertainment viewing purposes only.\n\n*\n\nFor © Copyright issues please contact: ctvemail2000@gmail.com\n\n*\n\n#KayTagalKitangHinintay #SpongeCola #KaraokeVersion #CARAokeTV",
+        "description": "Song: Kay Tagal Kitang Hinintay\nOriginal Artist: Sponge Cola\nInstrumental Cover: \u202aCARAoke TV\n\n*\n\nOriginal Source: https://youtu.be/IlxiBhquvEc?si=JVbFgoO-poPGhQO_\n\n*\n\nApps use in this video:\n\nLyrics: Youtube Movie Maker\nInstrumental song: FL Studio\n\n*\n\nDon’t forget to hit the notification bell. Thank you for watching!\nWe hope you enjoy the video, let us know about it by leaving a comment below.\nWe love reading your comments!\n\n*\n\nDon’t hesitate and feel free to use our track in your own YouTube Channels\nand just relax, chill, and let your heart sing.\n\n*\n\nDisclaimer: We do not own this song; this is only a karaoke cover version.\nAll rights and credits belong to the rightful owners.\nNo copyright infringement intended.\nThe contents of this channel are for entertainment viewing purposes only.\n\n*\n\nFor © Copyright issues please contact: ctvemail2000@gmail.com\n\n*\n\n#KayTagalKitangHinintay #SpongeCola #KaraokeVersion #CARAokeTV",
         "thumbnails": {
           "default": {
             "url": "https://i.ytimg.com/vi/SQ7j9CKZByU/default.jpg",
@@ -498,7 +498,7 @@ spongecola_videos: YTVideoListResponse = {
         "defaultLanguage": "en",
         "localized": {
           "title": "KAY TAGAL KITANG HININTAY - Sponge Cola (Karaoke Version)",
-          "description": "Song: Kay Tagal Kitang Hinintay\nOriginal Artist: Sponge Cola\nInstrumental Cover: ‪CARAoke TV\n\n*\n\nOriginal Source: https://youtu.be/IlxiBhquvEc?si=JVbFgoO-poPGhQO_\n\n*\n\nApps use in this video:\n\nLyrics: Youtube Movie Maker\nInstrumental song: FL Studio\n\n*\n\nDon’t forget to hit the notification bell. Thank you for watching!\nWe hope you enjoy the video, let us know about it by leaving a comment below.\nWe love reading your comments!\n\n*\n\nDon’t hesitate and feel free to use our track in your own YouTube Channels\nand just relax, chill, and let your heart sing.\n\n*\n\nDisclaimer: We do not own this song; this is only a karaoke cover version.\nAll rights and credits belong to the rightful owners.\nNo copyright infringement intended.\nThe contents of this channel are for entertainment viewing purposes only.\n\n*\n\nFor © Copyright issues please contact: ctvemail2000@gmail.com\n\n*\n\n#KayTagalKitangHinintay #SpongeCola #KaraokeVersion #CARAokeTV"
+          "description": "Song: Kay Tagal Kitang Hinintay\nOriginal Artist: Sponge Cola\nInstrumental Cover: \u202aCARAoke TV\n\n*\n\nOriginal Source: https://youtu.be/IlxiBhquvEc?si=JVbFgoO-poPGhQO_\n\n*\n\nApps use in this video:\n\nLyrics: Youtube Movie Maker\nInstrumental song: FL Studio\n\n*\n\nDon’t forget to hit the notification bell. Thank you for watching!\nWe hope you enjoy the video, let us know about it by leaving a comment below.\nWe love reading your comments!\n\n*\n\nDon’t hesitate and feel free to use our track in your own YouTube Channels\nand just relax, chill, and let your heart sing.\n\n*\n\nDisclaimer: We do not own this song; this is only a karaoke cover version.\nAll rights and credits belong to the rightful owners.\nNo copyright infringement intended.\nThe contents of this channel are for entertainment viewing purposes only.\n\n*\n\nFor © Copyright issues please contact: ctvemail2000@gmail.com\n\n*\n\n#KayTagalKitangHinintay #SpongeCola #KaraokeVersion #CARAokeTV"
         }
       },
       "contentDetails": {
