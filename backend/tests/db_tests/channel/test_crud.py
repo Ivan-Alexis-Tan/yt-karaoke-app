@@ -1,4 +1,5 @@
 import pytest
+
 from tests.db_tests.utils import get_channel_by_id
 
 
@@ -29,4 +30,4 @@ def test_delete_channel(db_session, create_channel):
     assert deleted is None
 
     with pytest.raises(AttributeError):
-        deleted.channel_id
+        assert deleted.channel_id

@@ -1,13 +1,14 @@
 # Python imports
-import pytest
+from collections.abc import Generator
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
-from typing import Generator, Any
+from typing import Any
+import pytest
 
 # App Files
-from app.main import app
 from app.db import get_db
+from app.main import app
 from app.models.models import BaseModel
 from tests.db_config import TEST_LOCAL_DATABASE
 
