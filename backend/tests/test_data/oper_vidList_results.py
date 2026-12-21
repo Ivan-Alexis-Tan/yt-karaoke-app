@@ -1,11 +1,14 @@
+# Python imports
 from typing import Literal
 
+# Types
 from app.type.thumnail_snippet import ThumbnailSnippetKeys, YtThumbnailDict
 from app.type.yt_video_response import YTVideoListResponse
-from app.utils.converters import duration_to_seconds
 
-from tests.test_data.yt_video_list_result import spongecola_videos
+# App files
 from app.models import models
+from app.utils.converters import duration_to_seconds
+from tests.test_data.yt_video_list_result import spongecola_videos
 
 VideoID = Literal[
     "e25XlvKe1Wk",
@@ -68,9 +71,7 @@ class OperVideoList:
         elif end is None:
             items = self.items[start:self.item_len]
         else:
-            if end > self.item_len:
-                end = self.item_len
-
+            end = min(end, self.item_len)
             items = self.items[start:end]
 
         return {

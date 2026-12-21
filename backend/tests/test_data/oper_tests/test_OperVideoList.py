@@ -1,14 +1,14 @@
 # Python imports
-import pytest
 from typing import Literal
+import pytest
 
 # Types
-from app.type.yt_video_response import YTVideoListResponse, YtVideoItem
 from app.type.thumnail_snippet import ThumbnailSnippet, ThumbnailSnippetKeys, YtThumbnailDict
-from app.models import models
+from app.type.yt_video_response import YtVideoItem, YTVideoListResponse
 
 # App files
-from tests.test_data.oper_vidList_results import OperVideoList, DurationFormat
+from app.models import models
+from tests.test_data.oper_vidList_results import OperVideoList
 from tests.test_data.yt_video_list_result import spongecola_videos
 
 items = spongecola_videos["items"]

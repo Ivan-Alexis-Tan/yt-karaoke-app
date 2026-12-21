@@ -1,14 +1,14 @@
-from typing import TypedDict, List
+from typing import TypedDict
 
+from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 from app.type.yt_search_response import YTSearchListResponse
 from app.type.yt_video_response import YTVideoListResponse
-from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 
 class YtVideoListTestData(TypedDict):
     sample_data: YTVideoListResponse
-    expected_output: List[ParsedYtVideo]
+    expected_output: list[ParsedYtVideo]
 
 
 class YtSearchListTestData(TypedDict):
     sample_data: YTSearchListResponse
-    expected_output: List[ParsedYtSearch]
+    expected_output: list[ParsedYtSearch]

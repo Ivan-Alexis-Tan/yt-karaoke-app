@@ -1,11 +1,12 @@
+# Python import
 import pytest
-from typing import List, Tuple
 
 # Types
-from app.type.yt_search_response import YtSearchItem
 from app.type.thumnail_snippet import ThumbnailSnippet
+from app.type.yt_search_response import YtSearchItem
 
-from tests.test_data.oper_search_result import OperSearchList, ItemId
+# App files
+from tests.test_data.oper_search_result import ItemId, OperSearchList
 from tests.test_data.yt_search_result import yt_search_result
 
 items = yt_search_result["items"]
