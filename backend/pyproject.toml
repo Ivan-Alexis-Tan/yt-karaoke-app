@@ -20,3 +20,6 @@ dev = [
     "pyright>=1.1.414",
     "ruff>=0.17.8",
 ]
+
+[tool.ruff.lint]
+ignore = ["I001"]
