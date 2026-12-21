@@ -1,27 +1,27 @@
 # Python imports
-from typing import TypedDict, List
+from typing import TypedDict
 
 # Types
+from app.schema.responses import VideoListResponse
+from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 from tests.integration.youtube.data_prep import search_list_test_data
 from tests.test_data.oper_vidList_results import OperVideoList
-from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
-from app.schema.responses import VideoListResponse
 
 # App files
-from app.models import models
 from app.integration.youtube.extractors import extract_yt_list_data
+from app.models import models
 from app.utils.converters import duration_to_seconds
 
 class PrepMapVidListResTestData(TypedDict):
-    parsed_yt_search: List[ParsedYtSearch]
-    parsed_yt_videos: List[ParsedYtVideo]
-    video_models: List[models.Video]
+    parsed_yt_search: list[ParsedYtSearch]
+    parsed_yt_videos: list[ParsedYtVideo]
+    video_models: list[models.Video]
 
 
 class PrepMapVidListResExpected(TypedDict):
-    parsed_yt_search: List[VideoListResponse]
-    parsed_yt_videos: List[VideoListResponse]
-    video_models: List[VideoListResponse]
+    parsed_yt_search: list[VideoListResponse]
+    parsed_yt_videos: list[VideoListResponse]
+    video_models: list[VideoListResponse]
 
 
 class PrepMapVidListResData(TypedDict):
@@ -40,7 +40,7 @@ def prep_map_vidlist_res_data() -> PrepMapVidListResData:
     test_data["parsed_yt_videos"] = extract_yt_list_data(selected_yt_video_data)
 
     # Video Model Types
-    parsed_ytVid_data: List[models.Video] = []
+    parsed_ytVid_data: list[models.Video] = []
     
     for idx in (3, 4, 5):
         parsed_ytVid_data.append(
