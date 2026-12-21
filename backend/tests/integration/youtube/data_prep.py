@@ -1,5 +1,5 @@
 # Python imports
-from typing import TypedDict, Union, Dict
+from typing import TypedDict
 
 # Types
 from app.type.thumnail_snippet import YtThumbnailDict
@@ -68,7 +68,7 @@ class ThumbnailKeyGuardParam(TypedDict):
 def thumbnail_key_guard_params() -> ThumbnailKeyGuardParam:
     oper = OperVideoList()
 
-    videos: Dict[int, Union[YtSearchItem, None]] = {
+    videos: dict[int, YtSearchItem | None] = {
         1: oper.get_item("e25XlvKe1Wk"),
         2: oper.get_item("gfzb3lcZjRg"),
         3: oper.get_item("ZD3qmtSZHTk"),

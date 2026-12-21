@@ -1,9 +1,8 @@
 import pytest
 
-from tests.repositories.fxtrs_and_preps import create_videos
-from tests.test_data.oper_vidList_results import OperVideoList
-from app.repositories.videos import videos_are_in_db
 from app.models import models
+from app.repositories.videos import videos_are_in_db
+from tests.test_data.oper_vidList_results import OperVideoList
 
 @pytest.mark.usefixtures("create_videos")
 @pytest.mark.parametrize("video_ids, expected", [

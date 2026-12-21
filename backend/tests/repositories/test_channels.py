@@ -1,7 +1,6 @@
 import pytest
 
 from app.repositories.channels import channels_are_in_db, not_in_channels_db
-from tests.repositories.fxtrs_and_preps import create_channel
 
 @pytest.mark.usefixtures("create_channel")
 @pytest.mark.parametrize("id", [

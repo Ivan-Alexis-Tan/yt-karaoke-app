@@ -8,10 +8,10 @@ from app.type.yt_video_response import YTVideoListResponse
 
 # App files
 from app.integration.youtube.extractors import extract_thumbnail, extract_yt_list_data, extract_yt_search_data
-from tests.test_data.yt_video_list_result import test_data as vid_list_test_data
 from tests.integration.youtube import data_prep
 from tests.test_data.oper_search_result import OperSearchList
 from tests.test_data.oper_vidList_results import OperVideoList
+from tests.test_data.yt_video_list_result import test_data as vid_list_test_data
 
 @pytest.fixture
 def search_list():
