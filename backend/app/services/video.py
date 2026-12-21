@@ -1,5 +1,5 @@
 # Python imports
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 from sqlalchemy import select
 
 # Types
@@ -71,7 +71,7 @@ async def async_cache_yt_search(
     db: db_dependency, 
     ttl_min: int = 60
 ):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     query_exists = db.query(models.SearchCache).filter(models.SearchCache.query == query_key).first()
     query_cache = None
 

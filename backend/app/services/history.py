@@ -1,7 +1,9 @@
+# Python imports
 from datetime import datetime, timedelta
 
-from app.core import config
+# App files
 from app.db import db_dependency
+from app.core import config
 from app.models import models
 from app.repositories import history as hist_repo
 from app.schema import responses as res_schema
@@ -33,12 +35,12 @@ async def record_to_history(
     
     # Calculates the recording cooldown to avoid unintentional duplicate history records
     if latest_record and (latest_record.played_at + timedelta(minutes=5)) > now:
-        print(f">> Wait for 5 minutes to avoid history duplication.\n")
+        print(">> Wait for 5 minutes to avoid history duplication.")
         return  
     
     # Checks if the app allows recording to history
     if config.RECORD_TO_HISTORY != "TRUE":
-        print(">> Recording to history is disabled.\n")
+        print(">> Recording to history is disabled.")
         return
 
     # The actual recording function

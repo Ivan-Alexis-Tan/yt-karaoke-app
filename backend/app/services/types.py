@@ -1,7 +1,7 @@
 from typing import TypedDict
 
 # App imports
-from app.type.parsed_YtApi import ParsedYtVideo, ParsedYtSearch
+from app.type.parsed_YtApi import ParsedYtSearch
 
 class ParsedFetchedSearch(TypedDict):
     etag: str
