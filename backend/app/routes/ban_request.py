@@ -1,14 +1,16 @@
+# Python imports
+from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Body
-from sqlalchemy import select, func, case
+from sqlalchemy import case, func, select 
 from sqlalchemy.orm import selectinload
 from starlette import status
-import math
 from typing import Literal
-from datetime import datetime
+import math
 
-from app.models import models
-from app.db import db_dependency
+# App files
 from app.auth.auth import CurrentUser, not_authorized_exception
+from app.db import db_dependency
+from app.models import models
 from app.schema.ban_request_res import BanRequestResponse
 
 ban_requests = APIRouter(prefix="/api/ban_requests", tags=["ban_requests"])
@@ -123,7 +125,7 @@ def approve_ban_request(id: str, db: db_dependency, current_user: CurrentUser):
     if current_user.role.value != "admin":
         raise not_authorized_exception
 
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     query = db.get(models.BanRequest, id)
 
     # Add to Banned Videos table
@@ -146,7 +148,7 @@ def reject_ban_request(id: str, db: db_dependency, current_user: CurrentUser):
     if current_user.role.value != "admin":
         raise not_authorized_exception
     
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     query = db.get(models.BanRequest, id)
 
     query.status = models.BanRequestStatus.REJECTED

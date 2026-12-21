@@ -1,22 +1,23 @@
+# Python imports
+from datetime import datetime, timezone
 from fastapi import APIRouter, BackgroundTasks
 from sqlalchemy.orm import selectinload
-from datetime import datetime
-from typing import List
 
-from app.services import video as vid_service
-from app.utils import db_checkers
+# App files
 from app.db import db_dependency
 from app.models import models
 from app.schema import responses as response_schema
 from app.schema.mappers import map_videoList_response
+from app.services import video as vid_service
 from app.services.video import parsed_fetched_searches
+from app.utils import db_checkers
 
 yt_router = APIRouter(prefix="/api/youtube", tags=["youtube"])
 
-@yt_router.get("/search", response_model=List[response_schema.VideoListResponse])
+@yt_router.get("/search", response_model=list[response_schema.VideoListResponse])
 async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
     lowered_query: str = query.lower()
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     exists = db.query(models.SearchCache).filter(models.SearchCache.query == lowered_query).first()
 
     # If Exists and Not Expired

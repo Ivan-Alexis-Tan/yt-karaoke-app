@@ -1,18 +1,20 @@
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+# Python imports
+from datetime import datetime, timezone
+from fastapi import APIRouter, BackgroundTasks
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from starlette import status
-from datetime import datetime
 
+# App files
 from app.db import db_dependency
+from app.models import models
+from app.repositories import users as users_repo
+from app.repositories import videos as vid_repo
 from app.schema import responses as res_schema
 from app.schema import requests as req_schema
 from app.schema.mappers import map_videoList_response
-from app.repositories import users as users_repo
-from app.repositories import videos as vid_repo
-from app.models import models
-from app.services.video import parsed_fetched_video
 from app.services.history import record_to_history
+from app.services.video import parsed_fetched_video
 
 history_router = APIRouter(prefix="/api", tags=["history"])
 
@@ -38,7 +40,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
     4. If all checks are good, record the video in history."""
 
     # Defining necessary variables
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     video_id = request.video_id
     auth_id = request.auth_id
     current_user = None

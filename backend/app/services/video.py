@@ -1,15 +1,15 @@
 # Python imports
+from datetime import datetime, timedelta, timezone
 from sqlalchemy import select
-from datetime import datetime, timedelta
 
 # Types
-from app.type.parsed_YtApi import ParsedYtVideo, ParsedYtSearch
 from app.services.types import ParsedFetchedSearch, ToSearchCacheVideosType
+from app.type.parsed_YtApi import ParsedYtSearch, ParsedYtVideo
 
-# App functions
+# App files
+from app.db import db_dependency
 from app.integration.youtube import client, extractors
 from app.models import models
-from app.db import db_dependency
 from app.utils import db_checkers
 
 
@@ -71,7 +71,7 @@ async def async_cache_yt_search(
     db: db_dependency, 
     ttl_min: int = 60
 ):
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     query_exists = db.query(models.SearchCache).filter(models.SearchCache.query == query_key).first()
     query_cache = None
 
