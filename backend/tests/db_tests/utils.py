@@ -1,5 +1,8 @@
+# Python imports
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+# App files
 from app.models import models
 from app.utils.converters import duration_to_seconds
 from tests.test_data.oper_vidList_results import OperVideoList
@@ -30,3 +33,17 @@ def create_video(db_session: Session, id_or_idx: str | int):
 
 def get_video_by_id(db_session: Session, id: str):
     return db_session.query(models.Video).filter(models.Video.video_id == id).first()
+
+
+def get_user_by_auth_id(db_session: Session, auth_id: str) -> models.User | None:
+    return db_session.execute(
+        select(models.User)
+        .where(models.User.auth_id == auth_id)
+    ).scalar_one_or_none()
+
+
+def get_channel_by_id(db_session: Session, channel_id: str) -> models.Channel | None:
+    return db_session.execute(
+        select(models.Channel)
+        .where(models.Channel.channel_id == channel_id)
+    ).scalar_one_or_none()

@@ -1,10 +1,10 @@
+# Pythong imports
+from datetime import datetime
 import pytest
 from sqlalchemy.exc import DataError, IntegrityError
-from datetime import datetime
-from typing import Literal
 
+# App imports
 from app.models import models
-from tests.db_tests.users.test_crud import create_user
 
 def test_ok_str50_provider(create_user):
     user = create_user

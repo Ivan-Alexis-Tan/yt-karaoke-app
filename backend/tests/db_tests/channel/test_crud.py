@@ -1,32 +1,7 @@
 import pytest
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
-from app.models import models
-from tests.conftest import db_session
-
-# Helper functions and Fixtures =============================================
-def get_channel_by_id(db_session: Session, channel_id: str) -> models.Channel | None:
-    return db_session.execute(
-        select(models.Channel)
-        .where(models.Channel.channel_id == channel_id)
-    ).scalar_one_or_none()
+from tests.db_tests.utils import get_channel_by_id
 
 
-@pytest.fixture
-def create_channel(db_session):
-    channel = models.Channel(
-        channel_id = "e25XlvKe1Wk",
-        name = "Test Channel",
-    )
-    
-    db_session.add(channel)
-    db_session.flush()
-
-    return channel
-
-
-# Test Functions ===============================================================
 @pytest.mark.usefixtures("create_channel")
 def test_create_channel(db_session):
     channel = get_channel_by_id(db_session, "e25XlvKe1Wk")

@@ -1,34 +1,7 @@
 import pytest
 from datetime import datetime
-from sqlalchemy import select
-from sqlalchemy.orm import Session
 
-from app.models import models
-# tests/db_tests/users
-
-def get_user_by_auth_id(db_session: Session, auth_id: str) -> models.User | None:
-    return db_session.execute(
-        select(models.User)
-        .where(models.User.auth_id == auth_id)
-    ).scalar_one_or_none()
-
-
-@pytest.fixture
-def create_user(db_session) -> models.User:
-    user = models.User(
-        auth_id = "1234567890",
-        provider = "google",
-        email = "testemail@gmail.com",
-        name = "Test Username",
-        picture = None,
-        created_at = datetime(2000, 1, 1),
-        role = "USER"
-    )
-
-    db_session.add(user)
-    db_session.flush()
-
-    return user
+from tests.db_tests.utils import get_user_by_auth_id
 
 
 @pytest.mark.usefixtures("create_user")

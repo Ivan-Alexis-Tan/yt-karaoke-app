@@ -2,7 +2,6 @@ import pytest
 from sqlalchemy.exc import IntegrityError, DataError
 
 from app.models import models
-from tests.db_tests.channel.test_crud import create_channel
 
 def test_uniq_channel_id(db_session, create_channel):
     ok_channel = create_channel
