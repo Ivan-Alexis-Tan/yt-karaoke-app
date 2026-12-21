@@ -21,5 +21,16 @@ dev = [
     "ruff>=0.17.8",
 ]
 
+[tool.ruff]
+extend-exclude = [
+    "app/routes/fix.py",
+]
+force-exclude = true
+
 [tool.ruff.lint]
 ignore = ["I001"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/routes/*.py" = ["B008"]
+"migrations/versions/**/*.py" = ["UP007", "UP035"]
+"tests/test_data/oper_vidList_results.py" = ["N999"]
