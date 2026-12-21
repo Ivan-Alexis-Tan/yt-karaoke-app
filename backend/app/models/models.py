@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from sqlalchemy import (
     DateTime,
     Enum as SAEnum,
@@ -43,7 +43,7 @@ class User(BaseModel):
     picture: Mapped[str | None] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     role: Mapped[UserRole] = mapped_column(
         SAEnum(UserRole, name="user_role"),
@@ -98,7 +98,7 @@ class History(BaseModel):
     video_id: Mapped[str] = mapped_column(ForeignKey("videos.video_id"))
     played_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
 
     video: Mapped["Video"] = relationship(back_populates="history")
@@ -112,7 +112,7 @@ class SearchCache(BaseModel):
     etag: Mapped[str] = mapped_column(String(50), unique=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
@@ -168,9 +168,9 @@ class BannedVideo(BaseModel):
     channel_id: Mapped[str] = mapped_column(ForeignKey('channels.channel_id'), index=True)
     date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
-    request_id: Mapped[Optional[str]] = mapped_column(ForeignKey('ban_requests.id'))
+    request_id: Mapped[str | None] = mapped_column(ForeignKey('ban_requests.id'))
 
     video: Mapped["Video"] = relationship(back_populates="banned_video")
     channel: Mapped["Channel"] = relationship(back_populates="banned_videos")
@@ -182,17 +182,17 @@ class BanRequest(BaseModel):
 
     date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )
     video_id: Mapped[str] = mapped_column(ForeignKey('videos.video_id'), unique=True)
-    reason: Mapped[Optional[str]] = mapped_column(Text)
-    requested_by: Mapped[Optional[str]] = mapped_column(ForeignKey('users.id'))
+    reason: Mapped[str | None] = mapped_column(Text)
+    requested_by: Mapped[str | None] = mapped_column(ForeignKey('users.id'))
     status: Mapped[BanRequestStatus] = mapped_column(
         SAEnum(BanRequestStatus, name="ban_request_status"), 
         default=BanRequestStatus.PENDING
     )
-    reviewed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
-    reviewed_by: Mapped[Optional[str]] = mapped_column(ForeignKey('users.id'))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey('users.id'))
 
     video: Mapped['Video'] = relationship()
     requested_user: Mapped[Optional['User']] = relationship(foreign_keys=[requested_by])
