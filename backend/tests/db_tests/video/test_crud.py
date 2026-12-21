@@ -1,5 +1,5 @@
-import pytest
 from tests.db_tests.utils import create_video, get_video_by_id
+
 
 def test_create_video(db_session):
     create_video(db_session, 0)

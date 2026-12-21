@@ -1,9 +1,9 @@
-import pytest
 from sqlalchemy.exc import DataError, IntegrityError
+import pytest
 
 from app.models import models
 from app.utils.converters import duration_to_seconds
-from tests.db_tests.utils import create_video, get_video_by_id
+from tests.db_tests.utils import create_video
 from tests.test_data.oper_vidList_results import OperVideoList
 
 @pytest.fixture
