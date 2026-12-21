@@ -1,8 +1,10 @@
-from pydantic import BaseModel, ConfigDict, Field
+# Python imports
 from datetime import datetime
-from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field
 
-from app.models.models import UserRole, BanRequestStatus
+# App files
+from app.models.models import BanRequestStatus, UserRole
+
 
 class BanRequestUser(BaseModel):
     model_config = ConfigDict(from_attributes=True)
