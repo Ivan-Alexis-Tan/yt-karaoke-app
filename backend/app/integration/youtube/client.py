@@ -1,16 +1,22 @@
+# Python imports
 import httpx
 
-from app.type.yt_video_response import YTVideoListResponse
+# Types
 from app.type.yt_search_response import YTSearchListResponse
+from app.type.yt_video_response import YTVideoListResponse
 
+# App imports
 from app.core import config
 
-async def req_yt_video(id: str | list[str], params: dict = {}) -> YTVideoListResponse:
-    params = {
+
+async def req_yt_video(id: str | list[str], params: dict | None = None) -> YTVideoListResponse:
+    passed_params: dict = params if params is not None else {}
+    
+    res_params = {
         "id": id if isinstance(id, str) else ",".join(id),
         "part": "snippet,contentDetails,statistics",
         "key": config.API_KEY,
-        **params
+        **passed_params
     }
 
     async with httpx.AsyncClient() as client:
@@ -18,7 +24,7 @@ async def req_yt_video(id: str | list[str], params: dict = {}) -> YTVideoListRes
 
         response = await client.get(
             url=f"{config.YOUTUBE_URL}/videos",
-            params=params
+            params=res_params
         )
         response.raise_for_status()
         return response.json()
