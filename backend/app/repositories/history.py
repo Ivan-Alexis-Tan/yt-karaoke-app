@@ -1,5 +1,5 @@
 # Python imports
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 # App files
 from app.db import db_dependency
@@ -18,7 +18,7 @@ async def save_to_history(
         models.History(
             user_id=current_user.id if current_user is not None else None,
             video_id=video_id,
-            played_at=currentTime or datetime.now(timezone.utc)
+            played_at=currentTime or datetime.now(UTC)
         )
     )
     db.commit()

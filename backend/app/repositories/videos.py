@@ -1,6 +1,9 @@
+# Python imports
+from sqlalchemy import select
 from sqlalchemy.orm import selectinload
-from datetime import datetime
+from typing import Literal
 
+# App files
 from app.db import db_dependency
 from app.models import models
 from app.schema.mappers import ParsedYtVideo
@@ -17,13 +20,62 @@ def get_video_in_db(video_id: str, db: db_dependency) -> models.Video | None:
     )
 
 
+def videos_are_in_db(
+    video_ids: list[str], 
+    db: db_dependency, 
+    frmt: Literal["model_list", "id_list"] = "model_list"
+):
+    """## Function
+    Queries existing videos based on the list of IDs passed.
+    
+    ### Returns:
+    - list of `models.Videos` (default)
+    - list of id strings"""
+
+    if not video_ids:
+        return None
+    
+    query = db.execute(
+        select(models.Video)
+        .where(models.Video.video_id.in_(video_ids))
+    ).scalars().all()
+
+    if not query:
+        return None
+
+    if frmt == "id_list":
+        return [video.video_id for video in query]
+
+    return query
+
+
+def not_in_videos_db(
+    video_ids: list[str], 
+    db: db_dependency,
+) -> list[str]:
+    """## Function
+    Returns a list of string IDs that are not yet in the database.
+    
+    ### *Processes:*
+    1. Checks the videos by their IDs if already exists in the database.
+    2. Creates new list that only includes the IDs that are not in the database."""
+
+    in_db = videos_are_in_db(video_ids, db, frmt="id_list")
+
+    if not in_db:
+        return None
+
+    return [
+        video_id for video_id in video_ids
+        if video_id not in in_db
+    ]
+
+
 async def save_videos_to_db(parsed_video_list: list[ParsedYtVideo], db: db_dependency) -> None:
     """Saves videos to the database while checking the video channels exists as well.
     - Accepts parsed video list.
     - Saves video channels to database if isn't yet.
     - Then saves the video to database after to avoid row insertion conflict."""
-
-    now = datetime.utcnow()
 
     # Sift necessary data and check if video's channel exists on DB
     db_checker_mapped = [
@@ -70,3 +122,5 @@ async def save_videos_to_db(parsed_video_list: list[ParsedYtVideo], db: db_depen
 
     db.add_all(new_videos)
     db.commit()
+
+
