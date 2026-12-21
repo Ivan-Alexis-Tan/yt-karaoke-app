@@ -1,6 +1,8 @@
-import pytest
+# Python imports
 from datetime import datetime
+import pytest
 
+# App files
 from tests.db_tests.utils import get_user_by_auth_id
 
 
@@ -39,4 +41,4 @@ def test_delete_user(db_session, create_user):
     assert deleted is None
 
     with pytest.raises(AttributeError):
-        deleted.name
+        assert deleted.name

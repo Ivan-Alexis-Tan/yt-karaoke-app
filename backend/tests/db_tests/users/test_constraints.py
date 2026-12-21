@@ -1,10 +1,11 @@
 # Pythong imports
-from datetime import datetime
-import pytest
+from datetime import datetime, timezone
 from sqlalchemy.exc import DataError, IntegrityError
+import pytest
 
 # App imports
 from app.models import models
+
 
 def test_ok_str50_provider(create_user):
     user = create_user
@@ -38,7 +39,7 @@ def test_deafult_created_at(db_session, create_user):
     assert created_at_passed is not None
     assert created_at_passed.created_at == datetime(2000, 1, 1)
 
-    init_time = datetime.utcnow()
+    init_time = datetime.now(timezone.utc)
     deafult = models.User(              # Nothing passed to created_at
         auth_id = "2468101214",
         provider = "google",
@@ -53,7 +54,7 @@ def test_deafult_created_at(db_session, create_user):
 
     assert deafult is not None
     assert isinstance(deafult.created_at, datetime)
-    assert init_time <= deafult.created_at <= datetime.utcnow()
+    assert init_time <= deafult.created_at <= datetime.now(timezone.utc)
 
 
 def test_uniq_user_auth_provider_pair(db_session, create_user):
