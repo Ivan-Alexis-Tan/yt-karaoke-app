@@ -1,20 +1,19 @@
-from fastapi import APIRouter, Depends, BackgroundTasks, HTTPException
-from starlette import status
-from sqlalchemy import func, select, exists
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends
+from sqlalchemy import exists, func, select 
 from sqlalchemy.orm import contains_eager
-from typing import List
+from starlette import status
 
-from app.models import models
 from app.db import db_dependency
+from app.models import models
+from app.repositories import videos as vid_repo
 from app.schema import requests as req_schema
 from app.schema import responses as res_schema
-from app.services.video import parsed_fetched_video
-from app.repositories import videos as vid_repo
 from app.schema.mappers import map_videoList_response
+from app.services.video import parsed_fetched_video
 
 videos_router = APIRouter(prefix="/api/videos", tags=["videos"])
 
-@videos_router.get("/random", response_model=List[res_schema.VideoListResponse])
+@videos_router.get("/random", response_model=list[res_schema.VideoListResponse])
 async def get_random_videos(db: db_dependency, payload: req_schema.GetRandVideosRequest = Depends()):
     stmt = (
         select(models.Video)
@@ -37,7 +36,7 @@ async def get_random_videos(db: db_dependency, payload: req_schema.GetRandVideos
     ]
 
 
-@videos_router.get("/local", response_model=List[res_schema.VideoListResponse])
+@videos_router.get("/local", response_model=list[res_schema.VideoListResponse])
 async def search_local(query: str, db: db_dependency):
     query = db.execute(
         select(models.Video)

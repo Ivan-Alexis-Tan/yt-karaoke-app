@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+# Pytest imports
+from fastapi import APIRouter
+from fastapi.security import HTTPBearer
 from starlette import status
 
-from app.db import db_dependency
+# App files
 from app.auth import auth
 from app.schema.responses import CurrentUserResponse
 

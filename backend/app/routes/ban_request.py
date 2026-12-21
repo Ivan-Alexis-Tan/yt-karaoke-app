@@ -1,5 +1,5 @@
 # Python imports
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from fastapi import APIRouter, HTTPException, Body
 from sqlalchemy import case, func, select 
 from sqlalchemy.orm import selectinload
@@ -22,9 +22,8 @@ def get_ban_requests(
     date_order: Literal["recent", "old"] = "recent",
     req_status: models.BanRequestStatus | None = None
 ):
-    if page < 1:
-        page = 1
-
+    page = max(page, 1)
+    
     total_rows = db.execute(
         select(func.count(models.BanRequest.video_id))
     ).scalar()
@@ -125,7 +124,7 @@ def approve_ban_request(id: str, db: db_dependency, current_user: CurrentUser):
     if current_user.role.value != "admin":
         raise not_authorized_exception
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     query = db.get(models.BanRequest, id)
 
     # Add to Banned Videos table
@@ -148,7 +147,7 @@ def reject_ban_request(id: str, db: db_dependency, current_user: CurrentUser):
     if current_user.role.value != "admin":
         raise not_authorized_exception
     
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     query = db.get(models.BanRequest, id)
 
     query.status = models.BanRequestStatus.REJECTED

@@ -1,12 +1,13 @@
-from fastapi import APIRouter, HTTPException, Depends
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select, func
-from sqlalchemy.orm import selectinload, joinedload
-from typing import List
+# Python imports
+from fastapi import APIRouter, HTTPException
+from fastapi.security import HTTPBearer
+from sqlalchemy import func, select
+from sqlalchemy.orm import joinedload
 from starlette import status
 
-from app.db import db_dependency
+# App files
 from app.auth.auth import CurrentUser, not_authorized_exception
+from app.db import db_dependency
 from app.models import models
 from app.schema.responses import BannedChannelsResponse, BannedVideosResponse
 
@@ -20,7 +21,7 @@ def banned_videos_count(db: db_dependency):
     ).scalar()
 
 
-@ban_router.get("/videos", response_model=List[BannedVideosResponse])
+@ban_router.get("/videos", response_model=list[BannedVideosResponse])
 def get_banned_videos(db: db_dependency, page: int = 1):
     if page <= 0:
         raise HTTPException(
@@ -65,7 +66,7 @@ def get_banned_videos(db: db_dependency, page: int = 1):
     ]
 
 
-@ban_router.get("/channels", response_model=List[BannedChannelsResponse])
+@ban_router.get("/channels", response_model=list[BannedChannelsResponse])
 def get_banned_channels(db: db_dependency, page: int = 1):
     earliest_date = func.min(models.BannedVideo.date).label("date")
     return db.execute(

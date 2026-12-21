@@ -1,5 +1,5 @@
 # Python imports
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from fastapi import APIRouter, BackgroundTasks
 from sqlalchemy.orm import selectinload
 
@@ -17,7 +17,7 @@ yt_router = APIRouter(prefix="/api/youtube", tags=["youtube"])
 @yt_router.get("/search", response_model=list[response_schema.VideoListResponse])
 async def yt_search(query: str, db: db_dependency, bg_task: BackgroundTasks):
     lowered_query: str = query.lower()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     exists = db.query(models.SearchCache).filter(models.SearchCache.query == lowered_query).first()
 
     # If Exists and Not Expired

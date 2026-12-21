@@ -1,5 +1,5 @@
 # Python imports
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from fastapi import APIRouter, BackgroundTasks
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
@@ -40,7 +40,7 @@ async def save_video_to_history(request: req_schema.HistoryCreateReq, bg_tasks: 
     4. If all checks are good, record the video in history."""
 
     # Defining necessary variables
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     video_id = request.video_id
     auth_id = request.auth_id
     current_user = None
