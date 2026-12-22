@@ -1,4 +1,5 @@
 # Python imports
+from typing import Literal
 import httpx
 
 # Types
@@ -9,7 +10,13 @@ from app.type.yt_video_response import YTVideoListResponse
 from app.core import config
 
 
-async def req_yt_video(id: str | list[str], params: dict | None = None) -> YTVideoListResponse:
+RequestOutput = Literal["json", "raw"]
+
+async def req_yt_video(
+    id: str | list[str], 
+    params: dict | None = None, 
+    output: RequestOutput = "json"
+) -> YTVideoListResponse | httpx.Response:
     passed_params: dict = params if params is not None else {}
     
     res_params = {
@@ -27,15 +34,28 @@ async def req_yt_video(id: str | list[str], params: dict | None = None) -> YTVid
             params=res_params
         )
         response.raise_for_status()
-        return response.json()
+        return response.json() if output != "raw" else response
 
 
-async def req_yt_search(query: str, max_results: int = 20) -> YTSearchListResponse:
-    lowered = query.lower()
+async def req_yt_search(
+    query: str, 
+    max_results: int = 20, 
+    output: RequestOutput = "json"
+) -> YTSearchListResponse | httpx.Response:
+    if type(max_results) != int:
+        raise TypeError("Max result must be an integer.")
+    
+    if (max_results < 1) or (max_results > 50):
+        raise ValueError("Max result must be from 1 through 50.")
+
+    stripped = f"{query}".strip()
+
+    if (not query) or (not stripped):
+        raise ValueError("Search query cannot be empty.")
 
     params = {
         "part": "snippet",
-        "q": f"{lowered} karaoke",
+        "q": f"{stripped.lower()} karaoke",
         "type": "video",
         "maxResults": max_results,
         "key": config.API_KEY,
@@ -48,4 +68,4 @@ async def req_yt_search(query: str, max_results: int = 20) -> YTSearchListRespon
             params=params
         )
         response.raise_for_status()
-        return response.json()
+        return response.json() if output != "raw" else response
