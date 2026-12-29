@@ -2,12 +2,13 @@
 from httpx import Response, HTTPStatusError
 from pytest_httpx import HTTPXMock
 from unittest.mock import ANY
-import pytest 
+import pytest
 
 # App imports
 from app.core.config import YOUTUBE_URL
-from app.integration.youtube.client import req_yt_search
+from app.integration.youtube.client import req_yt_search, req_yt_video, RequestOutput
 from tests.test_data.yt_video_list_result import spongecola_videos
+from tests.test_data.oper_search_result import ItemId
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("query, max_result", [
@@ -24,6 +25,7 @@ async def test_req_yt_search_valid_params(httpx_mock: HTTPXMock, query: str, max
         "type": "video",
         "maxResults": f"{max_result}",
         "key": ANY,
+        "videoEmbeddable": "true",
     }
 
     httpx_mock.add_response(
@@ -85,6 +87,7 @@ async def test_req_yt_search_200(httpx_mock: HTTPXMock):
         "type": "video",
         "maxResults": "10",
         "key": ANY,
+        "videoEmbeddable": "true",
     }
     
     httpx_mock.add_response(
@@ -116,6 +119,7 @@ async def test_req_yt_search_500(httpx_mock: HTTPXMock):
         "type": "video",
         "maxResults": "10",
         "key": ANY,
+        "videoEmbeddable": "true",
     }
     
     httpx_mock.add_response(
@@ -131,5 +135,67 @@ async def test_req_yt_search_500(httpx_mock: HTTPXMock):
             query="sponge cola",
             max_results=10,
         )
+
+params_req_yt_video_valid: list[tuple[ItemId | list[ItemId, RequestOutput]]] = [
+    ()
+]
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("id", [
+    ("e25XlvKe1Wk"),
+    (["e25XlvKe1Wk", "gfzb3lcZjRg", "ZD3qmtSZHTk"]),
+    ("  e25XlvKe1Wk   "),
+    (["   e25XlvKe1Wk", "gfzb3lcZjRg    ", "    ZD3qmtSZHTk    "]),
+])
+async def test_req_yt_video_valid_params(httpx_mock: HTTPXMock, id: str | list[str]):
+    # Preparing response param
+    res_params = {
+        "part": "snippet,contentDetails,statistics",
+        "key": ANY,
+    }
+
+    if isinstance(id, list):
+        stripped = []
+        for item in id:
+            stripped.append(item.strip())
+
+        res_params["id"] = ",".join(stripped)
+    else:
+        res_params["id"] = id.strip()
+
+    httpx_mock.add_response(
+        method = "GET",
+        status_code = 200,
+        url = f"{YOUTUBE_URL}/videos",
+        match_params = res_params,
+    )
+
+    # Sending request   
+    yt_req: Response = await req_yt_video(id, "raw")
+
+    # Assertion
+    mock_req = httpx_mock.get_request()
+    id_param = id.strip() if (type(id) == str) else ",".join(stripped)
+
+    assert yt_req.status_code == 200
+    assert mock_req.url.params.get("id") == id_param
+    
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("id", [
+    (123456789),
+    ([123456789, 987654321]),
+    (None),
+    ([]),
+])
+async def test_req_yt_video_invalid_params(id: str | list[str | int] | int | None):
+    if not id:
+        with pytest.raises(ValueError, match="ID should be not empty."):
+            assert await req_yt_video(id)
+
+    elif (type(id) != str) or (not all(type(item) == str for item in id)):
+        with pytest.raises(TypeError, match="ID must be either a string or list of strings."):
+            assert await req_yt_video(id)
+
 
 # uv run pytest -vv -s tests/integration/youtube/test_clients.py
